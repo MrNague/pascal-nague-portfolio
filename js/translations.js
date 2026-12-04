@@ -141,6 +141,9 @@ const translations = {
 
         about: {
 
+            tableNumber: "Tab. 1",
+            tableTitle: "Profile summary",
+
             title:
                 "About",
 
@@ -805,6 +808,9 @@ const translations = {
 
         about: {
 
+            tableNumber: "Tab. 1",
+            tableTitle: "Profil im Überblick",
+
             title:
                 "Über mich",
 
@@ -1468,6 +1474,9 @@ const translations = {
         },
 
         about: {
+
+            tableNumber: "Tab. 1",
+            tableTitle: "Profil en bref",
 
             title:
                 "À propos",
