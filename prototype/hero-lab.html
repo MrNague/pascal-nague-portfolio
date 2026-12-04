@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prototype · Hero « Labo de modèle »</title>
+<style>
+/* ---------- Fonts: Fraunces dropped, Inter Tight becomes the display face ---------- */
+@font-face { font-family: "Inter Tight"; src: url("../fonts/inter-tight-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-var.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+    --font-body: "Inter Tight", Arial, Helvetica, sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, Menlo, monospace;
+    --step--2: clamp(0.69rem, 0.67rem + 0.08vw, 0.75rem);
+    --step--1: clamp(0.8rem, 0.77rem + 0.13vw, 0.875rem);
+    --step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+    --step-5: clamp(2.6rem, 1.6rem + 4.6vw, 5.75rem);
+    --readout: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+    --tracking-mono: 0.06em;
+    --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+    --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem;
+    --container: 76rem;
+    --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
+    --radius: 2px;
+    --rule: 1px;
+}
+
+/* Light « labo »: cooler neutral than the old paper, same orange */
+[data-theme="light"] {
+    color-scheme: light;
+    --paper: #F4F4F1;
+    --surface: #FFFFFF;
+    --ink: #121316;
+    --ink-muted: #565A61;
+    --rule-color: #DADBD6;
+    --accent: #D9480F;
+    --accent-text: #B83C0E;
+    --accent-fill: #B83C0E;
+    --on-accent: #FFFFFF;
+    --tok-a: #ECEDE9;
+    --tok-b: #E4E6E1;
+    --tok-hot: #F7DCCF;
+    --cell-empty: #EEEFEB;
+}
+
+/* Dark « labo » */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0D0E10;
+    --surface: #16171A;
+    --ink: #E9EAEC;
+    --ink-muted: #9DA1A8;
+    --rule-color: #2A2C30;
+    --accent: #FFB020;
+    --accent-text: #FFB020;
+    --accent-fill: #FFB020;
+    --on-accent: #0D0E10;
+    --tok-a: #1C1E21;
+    --tok-b: #222428;
+    --tok-hot: #3A2C12;
+    --cell-empty: #1E2023;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #888; font-family: var(--font-body); }
+.protoLabel { margin: 0; padding: .5rem 1rem; font: 12px/1.4 var(--font-mono); color: #fff; background: #333; letter-spacing: .06em; text-transform: uppercase; }
+
+.board { background: var(--paper); color: var(--ink); font-size: var(--step-0); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: var(--tracking-mono); text-transform: uppercase; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: var(--radius); }
+
+/* Fake header row so the hero is seen in context */
+.topbar { display: flex; justify-content: space-between; align-items: center; height: 4rem; border-bottom: var(--rule) solid var(--rule-color); }
+.topbar .mono { color: var(--ink-muted); }
+.topbar b { color: var(--ink); font-weight: 500; }
+
+.hero { padding-block: var(--space-7) var(--space-8); }
+.heroGrid { display: grid; gap: var(--space-7) var(--gutter); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60rem) {
+    .heroGrid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .heroText { grid-column: 1 / span 7; }
+    .heroMedia { grid-column: 9 / span 4; }
+    .modelCard { grid-column: 1 / -1; }
+}
+
+/* ---------- Model-card header line ---------- */
+.cardId { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-5); color: var(--ink-muted); }
+.cardId span:first-child { color: var(--ink); }
+.status { display: inline-flex; align-items: center; gap: var(--space-2); }
+.status::before { content: ""; width: .5rem; height: .5rem; background: var(--accent); border-radius: 50%; }
+
+/* ---------- Token stream (badge) ---------- */
+.tokens { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.tokens li { padding: .2rem .5rem; border: var(--rule) solid var(--rule-color); margin-inline-start: calc(var(--rule) * -1); background: var(--surface); color: var(--ink-muted); }
+.tokens li:first-child { margin-inline-start: 0; }
+
+/* ---------- Tokenised title ---------- */
+.heroTitle { margin: 0 0 var(--space-5); font-size: var(--step-5); font-weight: 620; line-height: 1.02; letter-spacing: -0.035em; }
+.tok { padding: 0 .06em; margin-inline-end: .02em; border-radius: var(--radius); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tok { box-shadow: inset 0 -2px 0 var(--rule-color); }
+.tok.is-hot { background: var(--tok-hot); box-shadow: inset 0 -.08em 0 var(--accent); }
+
+.heroLead { max-width: 58ch; margin: 0 0 var(--space-6); color: var(--ink); }
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
+.button { display: inline-flex; gap: var(--space-2); align-items: center; min-height: 2.75rem; padding: var(--space-2) var(--space-5); background: var(--accent-fill); color: var(--on-accent); text-decoration: none; font-weight: 550; border-radius: var(--radius); }
+.textLink { font-weight: 500; text-decoration-color: var(--accent); text-underline-offset: .25em; }
+
+/* ---------- Photo as model input ---------- */
+.heroMedia { margin: 0; align-self: end; max-width: 22rem; }
+.inputFrame { position: relative; border: var(--rule) solid var(--rule-color); background: var(--surface); padding: var(--space-2); }
+.inputFrame img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; width: 100%; }
+.inputTag { position: absolute; left: var(--space-2); top: var(--space-2); padding: .15rem .45rem; background: var(--surface); color: var(--ink); }
+.heroMedia figcaption { margin-top: var(--space-2); color: var(--ink-muted); font-size: var(--step--1); }
+
+/* ---------- Model card: eval + heatmap ---------- */
+.modelCard { border-top: var(--rule) solid var(--ink); display: grid; gap: var(--space-6) var(--gutter); padding-top: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60rem) { .modelCard { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.blockTitle { margin: 0 0 var(--space-4); color: var(--ink-muted); }
+
+.evalList { margin: 0; }
+.evalRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-4); padding-block: var(--space-3); border-bottom: var(--rule) solid var(--rule-color); }
+.evalRow dt { grid-column: 1 / -1; color: var(--ink-muted); }
+.evalRow .value { margin: 0; font-family: var(--font-mono); font-size: var(--readout); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.evalRow .unit { font-size: var(--step--1); color: var(--ink-muted); font-weight: 400; letter-spacing: 0; }
+.evalRow .cond { grid-column: 1 / -1; margin: var(--space-1) 0 0; font-size: var(--step--1); color: var(--ink-muted); }
+.evalRow .bar { grid-column: 1 / -1; height: 4px; margin-top: var(--space-2); background: var(--cell-empty); }
+.evalRow .bar span { display: block; height: 100%; background: var(--accent); }
+
+.heatWrap { overflow-x: auto; }
+.heat { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 30rem; }
+.heat th { font-weight: 400; color: var(--ink-muted); padding: 0 var(--space-2) 0 0; white-space: nowrap; }
+.heat thead th { height: 6.5rem; vertical-align: bottom; padding: 0 0 var(--space-2); }
+.heat thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); }
+.heat tbody th { text-align: left; color: var(--ink); text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: var(--step--1); }
+.heat tbody th small { display: block; font-family: var(--font-mono); font-size: var(--step--2); color: var(--ink-muted); text-transform: uppercase; letter-spacing: var(--tracking-mono); }
+.heat td { height: 2.25rem; min-width: 1.75rem; background: var(--cell-empty); border-radius: 1px; }
+.heat thead td { background: none; }
+.heat td.on { background: var(--accent); }
+.heat td.dev { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 6px), var(--cell-empty); }
+.heatLegend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; padding: 0; list-style: none; color: var(--ink-muted); }
+.heatLegend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.heatLegend i { width: .9rem; height: .9rem; background: var(--cell-empty); }
+.heatLegend i.on { background: var(--accent); }
+.heatLegend i.dev { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 5px), var(--cell-empty); }
+.figCaption { margin: var(--space-3) 0 0; font-size: var(--step--1); color: var(--ink-muted); }
+.figCaption b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- Two identical boards: light then dark -->
+<template id="hero">
+<div class="container topbar">
+    <span class="mono"><b>MN</b> · Pascal Nague</span>
+    <span class="mono">About · Portfolio · Services · Skills · Contact</span>
+</div>
+<section class="hero" aria-labelledby="t">
+    <div class="container heroGrid">
+
+        <div class="heroText">
+            <p class="cardId mono">
+                <span>model card · pascal-nague</span>
+                <span class="status">Seeking a Werkstudent role in AI Consulting or AI Solutions.</span>
+            </p>
+
+            <ul class="tokens mono" aria-label="Computer Science · AI Consulting · Generative AI">
+                <li>Computer Science</li><li>AI Consulting</li><li>Generative AI</li>
+            </ul>
+
+            <h1 class="heroTitle" id="t"><span class="tok">Hello,</span> <span class="tok">I'm</span> <span class="tok is-hot">Pascal</span> <span class="tok is-hot">Nague</span></h1>
+
+            <p class="heroLead">I study Computer Science at RPTU Kaiserslautern-Landau. My projects cover machine learning systems, AI evaluation and software applications. I'm interested in assessing AI use cases, comparing technical options and working toward practical solutions.</p>
+
+            <div class="heroActions">
+                <a class="button" href="#portfolio">Explore projects <span aria-hidden="true">→</span></a>
+                <a class="textLink" href="https://github.com/MrNague">GitHub profile ↗</a>
+            </div>
+        </div>
+
+        <figure class="heroMedia">
+            <div class="inputFrame">
+                <span class="inputTag mono">input_00</span>
+                <picture>
+                    <source srcset="../img/fig1-pascal.webp" type="image/webp">
+                    <img src="../img/fig1-pascal.jpg" width="640" height="1053" alt="Pascal Nague, arms crossed, in front of a whiteboard">
+                </picture>
+            </div>
+            <figcaption>Computer Science · RPTU · Bachelor Project · DFKI</figcaption>
+        </figure>
+
+        <div class="modelCard">
+
+            <div>
+                <h2 class="blockTitle mono">Evaluation · published results</h2>
+                <dl class="evalList">
+                    <div class="evalRow">
+                        <dt class="mono">eval/peak_throughput</dt>
+                        <dd class="value">3&#8239;245 <span class="unit">samples/s</span></dd>
+                        <dd class="cond">Minimal Dataset library, original benchmark with 16 workers · DFKI.</dd>
+                    </div>
+                    <div class="evalRow">
+                        <dt class="mono">eval/food101_workload</dt>
+                        <dd class="value">10&#8239;000 <span class="unit">images</span></dd>
+                        <dd class="cond">Reproducible external validation. PyTorch scaled better on this workload.</dd>
+                    </div>
+                    <div class="evalRow">
+                        <dt class="mono">projects/documented</dt>
+                        <dd class="value">05 <span class="unit">documented</span></dd>
+                        <dd class="cond">Source on GitHub, each with its status and validated limits.</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <figure style="margin:0">
+                <h2 class="blockTitle mono">Projects × stack</h2>
+                <div class="heatWrap" tabindex="0" role="region" aria-label="Projects by stack matrix">
+                <table class="heat mono">
+                    <thead>
+                        <tr>
+                            <td></td>
+                            <th scope="col"><span>Python</span></th>
+                            <th scope="col"><span>PyTorch</span></th>
+                            <th scope="col"><span>Parquet</span></th>
+                            <th scope="col"><span>Benchmarking</span></th>
+                            <th scope="col"><span>ASR · WER/CER</span></th>
+                            <th scope="col"><span>LLM Evaluation</span></th>
+                            <th scope="col"><span>YOLOv8 · OpenCV</span></th>
+                            <th scope="col"><span>scikit-learn · MLflow</span></th>
+                            <th scope="col"><span>FastAPI · React</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">ImmoLens <small>End-to-End ML</small></th>
+                            <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="on" aria-label="in stack"></td><td class="on" aria-label="in stack"></td></tr>
+                        <tr><th scope="row">Minimal Dataset <small>ML Systems</small></th>
+                            <td class="on" aria-label="in stack"></td><td class="on" aria-label="in stack"></td><td class="on" aria-label="in stack"></td><td class="on" aria-label="in stack"></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><th scope="row">Speech &amp; LLM Lab <small>AI Evaluation</small></th>
+                            <td class="on" aria-label="in stack"></td><td></td><td></td><td></td><td class="on" aria-label="in stack"></td><td class="dev" aria-label="in development"></td><td></td><td></td><td></td></tr>
+                        <tr><th scope="row">YOLO Webcam <small>Computer Vision</small></th>
+                            <td class="on" aria-label="in stack"></td><td></td><td></td><td></td><td></td><td></td><td class="on" aria-label="in stack"></td><td></td><td></td></tr>
+                        <tr><th scope="row">Food-101 Benchmark <small>External Validation</small></th>
+                            <td></td><td class="on" aria-label="in stack"></td><td class="on" aria-label="in stack"></td><td class="on" aria-label="in stack"></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <ul class="heatLegend mono">
+                    <li><i class="on"></i>in stack</li>
+                    <li><i class="dev"></i>in development</li>
+                    <li><i></i>not used</li>
+                </ul>
+                <figcaption class="figCaption"><b>Fig. 1:</b> Each project against the stack listed on its sheet. Read as a sparse feature matrix, not a score.</figcaption>
+            </figure>
+
+        </div>
+    </div>
+</section>
+</template>
+
+<p class="protoLabel">Prototype 0 · « Labo de modèle » · thème clair</p>
+<div class="board" data-theme="light" id="light"></div>
+<p class="protoLabel">Prototype 0 · « Labo de modèle » · thème sombre</p>
+<div class="board" data-theme="dark" id="dark"></div>
+
+<script>
+const tpl = document.getElementById("hero");
+for (const id of ["light", "dark"]) {
+    const node = tpl.content.cloneNode(true);
+    node.querySelector("h1").id = "t-" + id;
+    node.querySelector("section").setAttribute("aria-labelledby", "t-" + id);
+    document.getElementById(id).appendChild(node);
+}
+</script>
+</body>
+</html>
