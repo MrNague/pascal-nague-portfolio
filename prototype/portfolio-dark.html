@@ -6,6 +6,9 @@
 <title>Prototype · Pascal Nague portfolio</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/unbounded-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="../img/portrait-pascal-480.webp" imagesrcset="../img/portrait-pascal-480.webp 480w, ../img/portrait-pascal.webp 900w" imagesizes="(min-width:768px) 420px, 40vw" fetchpriority="high">
@@ -15,10 +18,10 @@
 
 :root{
   --bg:#0B0B0C;          /* noir */
-  --surface:#0E1530;
-  --surface-2:#141D3D;
-  --line:#1E2A52;
-  --line-strong:#2D3C6E;
+  --surface:#141416;
+  --surface-2:#1C1C1F;
+  --line:#26262A;
+  --line-strong:#3A3A40;
   --ink:#EEF2FF;
   --muted:#FFFFFF;       /* tout le texte en blanc */
   --accent:#4C86FF;      /* bleu électrique, texte et filets (5.7:1) */
@@ -64,8 +67,8 @@ a{color:inherit}
 .header{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.95);border-bottom:1px solid transparent;transition:border-color .2s}
 .header.is-stuck{border-bottom-color:var(--line)}
 .header .wrap{display:flex;align-items:center;gap:1.5rem;min-height:72px}
-.logo{font-weight:800;font-size:1.45rem;letter-spacing:-.03em;text-decoration:none}
-.logo span{color:var(--accent)}
+.logo{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.4rem;letter-spacing:-.03em;text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:50%}
 .nav{display:none;margin-inline:auto;gap:2rem}
 .nav a{position:relative;text-decoration:none;font-weight:500;font-size:.98rem;padding:.5rem 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .2s}
@@ -154,11 +157,10 @@ section{scroll-margin-top:80px}
 .about .frame img{border-radius:28px 110px 28px 28px;object-position:30% 20%}
 
 /* cards */
-.cards{display:grid;gap:1rem}
+.cards{display:grid;gap:2.5rem 2.5rem}
 @media (min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:1.5rem;transition:border-color .2s}
-.card:hover{border-color:var(--line-strong)}
+.card{border-top:1px solid var(--line);padding-top:1.5rem}
 .card h3{font-size:1.15rem;line-height:1.25;margin:1rem 0 .5rem;letter-spacing:-.01em}
 .card p{margin:0;color:var(--muted);font-size:.95rem}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
@@ -169,36 +171,39 @@ section{scroll-margin-top:80px}
 .filters button{min-height:40px;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line-strong);background:none;color:var(--ink);font:600 .9rem/1 var(--font);cursor:pointer}
 .filters button:hover{border-color:var(--accent)}
 .filters button[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
-.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;margin-bottom:1rem}
+.feature{margin-bottom:clamp(3rem,6vw,4.5rem)}
 .feature[hidden]{display:none}
 .feature__media{margin:0}
+.feature__media img{border-radius:24px}
 .feature__media img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:28% 70%}
 @media (min-width:768px){.feature__media img{aspect-ratio:16/8;object-position:50% 62%}}
-.feature__body{display:grid;gap:2rem;padding:clamp(1.5rem,3vw,2.5rem)}
+.feature__body{display:grid;gap:2rem;padding-top:clamp(1.5rem,3vw,2.25rem)}
 @media (min-width:900px){.feature__body{grid-template-columns:1fr 1fr;align-items:start}}
 .feature__kicker{font:700 .8rem/1.3 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 .75rem}
 .feature h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;font-size:clamp(1.6rem,1.1rem + 1.6vw,2.5rem);margin:0 0 1rem}
 .feature p{color:var(--muted);margin:0 0 1.5rem;max-width:52ch}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:0;padding:0;list-style:none}
-.kpis li{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-tile);padding:1rem}
+.kpis{gap:1.5rem 1.25rem}
+.kpis li{border-top:2px solid var(--accent-fill);padding-top:.9rem}
 .kpis b{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.5rem,1.1rem + 1vw,2rem);letter-spacing:-.02em;line-height:1.05;color:var(--ink)}
 .kpis span{font-size:.85rem;color:var(--muted);line-height:1.35;display:block;margin-top:.3rem}
 
-.grid{display:grid;gap:1rem}
+.grid{display:grid;gap:2.5rem 1.5rem}
 @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
-.proj{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;transition:border-color .2s,transform .2s}
-.proj:hover,.proj:focus-within{border-color:var(--accent);transform:translateY(-3px)}
+.proj{position:relative;display:flex;flex-direction:column}
 .proj[hidden]{display:none}
-.proj > img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
-.proj__body{padding:1.25rem;display:flex;flex-direction:column;flex:1}
+.proj > img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;transition:transform .25s}
+.proj:hover > img,.proj:focus-within > img{transform:translateY(-4px)}
+.proj:focus-within h3 a{text-decoration:underline;text-decoration-color:var(--accent)}
+.proj__body{padding-top:1.25rem;display:flex;flex-direction:column;flex:1}
 .proj__status{font:700 .72rem/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:0 0 .6rem}
 .proj h3{margin:0 0 .5rem;font-size:1.25rem;line-height:1.2;letter-spacing:-.015em}
 .proj h3 a{text-decoration:none}
 .proj h3 a::after{content:"";position:absolute;inset:0}
 .proj p{margin:0;color:var(--muted);font-size:.93rem}
 .proj .tags{margin-top:auto;padding-top:1rem}
-.proj__arrow{position:absolute;right:1rem;top:1rem;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--accent);border:1px solid var(--line-strong)}
+.proj__arrow{position:absolute;right:.9rem;top:.9rem;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--accent);border:1px solid var(--line-strong)}
 .proj__arrow svg{width:18px;height:18px}
 .more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
 .more p{margin:0;color:var(--muted)}
@@ -237,7 +242,8 @@ section{scroll-margin-top:80px}
   .xp__tab[aria-selected="true"]{background:var(--surface)}
   .xp__tab[aria-selected="true"]::before,.xp__tab:hover::before{transform:scaleY(1)}
 }
-.xp__panel{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(1.5rem,3vw,2.5rem);min-height:100%}
+.xp__panel{position:relative;overflow:hidden;padding:1.5rem 0 0;min-height:100%}
+@media (min-width:900px){.xp__panel{padding:.5rem 0 3rem 2.5rem;border-left:1px solid var(--line)}}
 .xp__panel[hidden]{display:none}
 .xp__badge{position:relative;isolation:isolate;display:grid;place-items:center;width:84px;height:84px;margin-bottom:1.75rem}
 .xp__badge::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent-fill);border-radius:22px 22px 22px 40px;animation:plate 9s ease-in-out infinite alternate}
@@ -297,7 +303,7 @@ section{scroll-margin-top:80px}
 
 <header class="header">
   <div class="wrap">
-    <a class="logo" href="#hero" aria-label="Pascal Nague, home">MrNague<span>.</span></a>
+    <a class="logo" href="#hero" aria-label="Pascal Nague, home"><img src="../img/avatar-face-96.webp" width="36" height="36" alt="">MrNague</a>
     <nav class="nav" aria-label="Main">
       <a href="#hero" aria-current="true">Home</a>
       <a href="#About">About</a>
@@ -318,7 +324,7 @@ section{scroll-margin-top:80px}
 
 <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="#hero">MrNague<span>.</span></a>
+    <a class="logo" href="#hero"><img src="../img/avatar-face-96.webp" width="36" height="36" alt="">MrNague</a>
     <button class="burger" type="button" data-close aria-label="Close menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
@@ -664,7 +670,7 @@ section{scroll-margin-top:80px}
 
 <footer class="footer">
   <div class="wrap">
-    <a class="logo" href="#hero">MrNague<span>.</span></a>
+    <a class="logo" href="#hero"><img src="../img/avatar-face-96.webp" width="36" height="36" alt="">MrNague</a>
     <nav aria-label="Footer">
       <a href="#About">About</a><a href="#portfolio">Projects</a><a href="#Services">Services</a><a href="#Skills">Skills</a><a href="#Contact">Contact</a>
     </nav>
