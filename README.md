@@ -17,7 +17,7 @@ The site uses HTML, CSS and vanilla JavaScript, without a build step. It include
 
 `ai-robot.html` and `js/ai-robot.js` (the former 3D background) are kept in the repository but are no longer loaded by the site.
 
-The homepage content describes my **career direction**, not prior client consulting experience. The six cards under *Areas of Interest* are subjects I study and practice, not commercial services.
+The homepage content describes my **career direction**, not prior client consulting experience. The six cards under *Services* are subjects I study and practice, not commercial services.
 
 ## Local preview
 
@@ -26,12 +26,10 @@ Run `python -m http.server 8000`, then open http://localhost:8000/. Netlify Form
 ## Files
 
 - `index.html`: HTML sections and metadata
-- `css/tokens.css`: design tokens (colours, type scale, spacing) and self-hosted fonts
-- `css/base.css`: reset, typography, forms and layout primitives
-- `css/site.css`: header, hero, project sheets, sections, contact, footer, motion
-- `fonts/`: Fraunces, Inter Tight and JetBrains Mono (latin subset, woff2)
-- `js/main.js`: navigation, language switching and theme controls
-- `js/translations.js`: English, German and French text
+- `css/portfolio.css`: design tokens, layout, components and motion (dark theme)
+- `fonts/`: Unbounded (headings) and Inter Tight (text), self-hosted woff2
+- `js/site.js`: menu, project filters, experience tabs, skills marquee and language switching
+- `js/i18n.js`: German and French text, keyed by the English text in `index.html`
 - `img/`: local assets
 
 [LinkedIn](https://www.linkedin.com/in/pascal-nague/) · [GitHub](https://github.com/MrNague)
