@@ -43,6 +43,9 @@ const translations = {
             closeMenu:
                 "Close navigation menu",
 
+            skip:
+                "Skip to content",
+
             menuLabel:
                 "Menu",
 
@@ -80,6 +83,39 @@ const translations = {
         },
 
         hero: {
+
+            meta: {
+                doc: "Doc.",
+                affiliation: "Affil.",
+                location: "Loc."
+            },
+
+            readouts: {
+                throughput: {
+                    key: "Peak throughput",
+                    unit: "samples/s",
+                    note: "Minimal Dataset library, original benchmark with 16 workers · DFKI."
+                },
+                food: {
+                    key: "Food-101 workload",
+                    unit: "images",
+                    note: "Reproducible external validation. PyTorch scaled better on this workload."
+                },
+                projects: {
+                    key: "Projects",
+                    unit: "documented",
+                    note: "Source on GitHub, each with its status and validated limits."
+                }
+            },
+
+            figure: {
+                alt: "Pascal Nague, arms crossed, in front of a whiteboard",
+                number: "Fig. 1:",
+                legendTitle: "a–c · profile notes",
+                a: "Computer Science · RPTU",
+                b: "Bachelor Project · DFKI",
+                c: "RPTU Tutor · JustCode Mentor"
+            },
 
             badge:
                 "Computer Science · AI Consulting · Generative AI",
@@ -620,6 +656,9 @@ const translations = {
             closeMenu:
                 "Navigationsmenü schließen",
 
+            skip:
+                "Zum Inhalt springen",
+
             menuLabel:
                 "Menü",
 
@@ -657,6 +696,39 @@ const translations = {
         },
 
         hero: {
+
+            meta: {
+                doc: "Dok.",
+                affiliation: "Hochschule",
+                location: "Ort"
+            },
+
+            readouts: {
+                throughput: {
+                    key: "Spitzendurchsatz",
+                    unit: "Samples/s",
+                    note: "Minimal-Dataset-Bibliothek, ursprünglicher Benchmark mit 16 Workern · DFKI."
+                },
+                food: {
+                    key: "Food-101-Workload",
+                    unit: "Bilder",
+                    note: "Reproduzierbare externe Validierung. PyTorch skalierte unter dieser Last besser."
+                },
+                projects: {
+                    key: "Projekte",
+                    unit: "dokumentiert",
+                    note: "Quellcode auf GitHub, jeweils mit Status und validierten Grenzen."
+                }
+            },
+
+            figure: {
+                alt: "Pascal Nague mit verschränkten Armen vor einem Whiteboard",
+                number: "Abb. 1:",
+                legendTitle: "a–c · Profilnotizen",
+                a: "Informatik · RPTU",
+                b: "Bachelorprojekt · DFKI",
+                c: "Tutor RPTU · Mentor JustCode"
+            },
 
             badge:
                 "Informatik · KI-Consulting · Generative KI",
@@ -1197,6 +1269,9 @@ const translations = {
             closeMenu:
                 "Fermer le menu de navigation",
 
+            skip:
+                "Aller au contenu",
+
             menuLabel:
                 "Menu",
 
@@ -1234,6 +1309,39 @@ const translations = {
         },
 
         hero: {
+
+            meta: {
+                doc: "Doc.",
+                affiliation: "Affil.",
+                location: "Lieu"
+            },
+
+            readouts: {
+                throughput: {
+                    key: "Débit maximal",
+                    unit: "échantillons/s",
+                    note: "Bibliothèque Minimal Dataset, premier benchmark avec 16 workers · DFKI."
+                },
+                food: {
+                    key: "Charge Food-101",
+                    unit: "images",
+                    note: "Validation externe reproductible. PyTorch passe mieux à l'échelle sur cette charge."
+                },
+                projects: {
+                    key: "Projets",
+                    unit: "documentés",
+                    note: "Code source sur GitHub, chacun avec son statut et ses limites validées."
+                }
+            },
+
+            figure: {
+                alt: "Pascal Nague, bras croisés, devant un tableau blanc",
+                number: "Fig. 1 :",
+                legendTitle: "a–c · notes de profil",
+                a: "Informatique · RPTU",
+                b: "Projet de Bachelor · DFKI",
+                c: "Tuteur RPTU · Mentor JustCode"
+            },
 
             badge:
                 "Informatique · Conseil en IA · IA générative",

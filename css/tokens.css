@@ -102,6 +102,10 @@
     --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
     --columns: 12;
 
+    /* Header */
+    --header-row: 4rem;
+    --scroll-offset: 5rem;
+
     /* Geometry */
     --radius: 2px;
     --rule: 1px;
@@ -116,6 +120,13 @@
     --dur-fast: 140ms;
     --dur-base: 320ms;
     --dur-slow: 900ms;
+}
+
+
+@media (min-width: 64rem) {
+    :root {
+        --scroll-offset: 8rem;
+    }
 }
 
 

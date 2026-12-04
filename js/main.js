@@ -446,21 +446,17 @@ if (
     );
 
 
-    window.addEventListener(
-        "resize",
-        () => {
+    window
+        .matchMedia("(min-width: 64rem)")
+        .addEventListener("change", (event) => {
 
-            if (
-                window.innerWidth >
-                850
-            ) {
+            if (event.matches) {
 
                 closeMenu();
 
             }
 
-        }
-    );
+        });
 
 }
 
