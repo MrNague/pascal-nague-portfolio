@@ -483,9 +483,17 @@ function setActiveLink() {
         "";
 
 
+    const headerHeight =
+        header ? header.offsetHeight : 0;
+
     const scrollPosition =
         window.scrollY +
-        140;
+        headerHeight +
+        48;
+
+    const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
 
 
     sections.forEach(
@@ -516,6 +524,14 @@ function setActiveLink() {
 
         }
     );
+
+
+    if (atBottom && sections.length) {
+
+        currentSection =
+            sections[sections.length - 1].getAttribute("id");
+
+    }
 
 
     menuLinks.forEach(
@@ -549,7 +565,7 @@ function setActiveLink() {
 
                 link.setAttribute(
                     "aria-current",
-                    "page"
+                    "location"
                 );
 
             }
@@ -1016,3 +1032,162 @@ restoreHomeAfterReload();
 
 
 updateThemeButton();
+
+
+/* =========================================================
+   YOUTUBE MENU
+   Closes on Escape and on a click outside.
+   ========================================================= */
+
+const youtubeMenu =
+    document.querySelector(".ytMenu");
+
+
+if (youtubeMenu) {
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape" && youtubeMenu.open) {
+
+            youtubeMenu.open = false;
+
+            youtubeMenu.querySelector("summary").focus();
+
+        }
+
+    });
+
+
+    document.addEventListener("click", (event) => {
+
+        if (youtubeMenu.open && !youtubeMenu.contains(event.target)) {
+
+            youtubeMenu.open = false;
+
+        }
+
+    });
+
+}
+
+
+/* =========================================================
+   MOTION
+   Sections fade in once; readouts settle on their value.
+   Nothing runs with prefers-reduced-motion.
+   ========================================================= */
+
+const reduceMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+if (!reduceMotion) {
+
+    const revealTargets =
+        document.querySelectorAll(
+            ".sectionHeader, .aboutGrid, .projectCard, .serviceCard, .skillsLayout, .experienceBlock, .contactLayout"
+        );
+
+
+    /* Only elements below the fold get hidden; a scroll check
+       (no observer) reveals them, so content can never stay hidden. */
+
+    let pending =
+        [...revealTargets].filter(
+            (element) =>
+                element.getBoundingClientRect().top > window.innerHeight
+        );
+
+    pending.forEach((element) => element.classList.add("reveal"));
+
+
+    let revealQueued = false;
+
+    const revealInView = () => {
+
+        revealQueued = false;
+
+        const limit = window.innerHeight * 0.92;
+
+        pending = pending.filter((element) => {
+
+            if (element.getBoundingClientRect().top < limit) {
+
+                element.classList.add("is-visible");
+
+                return false;
+
+            }
+
+            return true;
+
+        });
+
+        if (!pending.length) {
+
+            window.removeEventListener("scroll", onRevealScroll);
+
+        }
+
+    };
+
+    const onRevealScroll = () => {
+
+        if (!revealQueued) {
+
+            revealQueued = true;
+
+            requestAnimationFrame(revealInView);
+
+        }
+
+    };
+
+    window.addEventListener("scroll", onRevealScroll, { passive: true });
+
+    window.addEventListener("resize", onRevealScroll);
+
+
+    /* Readouts count up once, then show the exact published value. */
+
+    const formatReadout = (value, element) => {
+
+        const padded =
+            String(Math.round(value))
+                .padStart(Number(element.dataset.pad || 0), "0");
+
+        return padded.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+    };
+
+
+    document.querySelectorAll("[data-count]").forEach((element) => {
+
+        const target = Number(element.dataset.count);
+        const finalText = element.textContent;
+        const start = performance.now();
+        const duration = 900;
+
+        const tick = (now) => {
+
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            element.textContent =
+                progress < 1
+                    ? formatReadout(target * eased, element)
+                    : finalText;
+
+            if (progress < 1) {
+
+                requestAnimationFrame(tick);
+
+            }
+
+        };
+
+        requestAnimationFrame(tick);
+
+    });
+
+}
