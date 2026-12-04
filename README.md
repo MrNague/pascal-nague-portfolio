@@ -24,7 +24,9 @@ Run `python -m http.server 8000`, then open http://localhost:8000/. Netlify Form
 ## Files
 
 - `index.html`: HTML sections and metadata
-- `css/global.css`: responsive layout and themes
+- `css/tokens.css`: design tokens (colours, type scale, spacing) and self-hosted fonts
+- `css/base.css`: reset, typography, forms and layout primitives
+- `fonts/`: Fraunces, Inter Tight and JetBrains Mono (latin subset, woff2)
 - `js/main.js`: navigation, language switching and theme controls
 - `js/translations.js`: English, German and French text
 - `img/`: local assets

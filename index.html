@@ -16,7 +16,8 @@
     <meta name="author" content="Pascal Cabrel Nague">
     <meta name="robots" content="index, follow">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#111111">
+    <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0F0F0D" media="(prefers-color-scheme: dark)">
 
     <link
         rel="canonical"
@@ -119,23 +120,26 @@
     }
     </script>
 
-    <script>document.documentElement.dataset.theme = "dark";</script>
+    <!-- Theme: a stored choice wins; otherwise CSS follows prefers-color-scheme. -->
+    <script>
+        try {
+            var storedTheme = localStorage.getItem("theme");
+            if (storedTheme === "light" || storedTheme === "dark") {
+                document.documentElement.dataset.theme = storedTheme;
+            }
+        } catch (_) {}
+    </script>
 
-    <link rel="stylesheet" href="./css/global.css">
+    <link rel="preload" href="./fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
 </head>
 
 
 <body>
-    <!-- One fixed WebGL scene, shared by the entire page; never intercepts clicks or scrolling. -->
-    <iframe
-        class="aionSiteBackground"
-        src="./ai-robot.html?background=1"
-        title=" "
-        aria-hidden="true"
-        tabindex="-1"
-        loading="lazy"
-    ></iframe>
-    <div class="ambientHologram" aria-hidden="true"><span class="ambientRing ambientRingOne"></span><span class="ambientRing ambientRingTwo"></span><span class="ambientCore"></span><span class="ambientMesh"></span></div>
 
     <!-- =====================================================
          SVG ICON SPRITE
@@ -202,6 +206,8 @@
                     src="./img/favicon.png?v=1"
                     alt="Pascal Nague"
                     class="logo-favicon"
+                    width="36"
+                    height="36"
                     data-i18n-alt="accessibility.logoAlt"
                 >
 
@@ -358,7 +364,8 @@
 
 
                 <div
-                    class="languageSwitcher"
+                    class="languageSwitcher segmented"
+                    role="group"
                     aria-label="Language selector"
                     data-i18n-aria-label="accessibility.languageSelector"
                 >
@@ -396,7 +403,35 @@
                 </div>
 
 
-                
+                <div
+                    class="themeSwitcher segmented"
+                    id="themeToggle"
+                    role="group"
+                    aria-label="Change theme"
+                    data-i18n-aria-label="accessibility.changeTheme"
+                >
+
+                    <button
+                        type="button"
+                        class="themeButton"
+                        data-theme-value="light"
+                        aria-pressed="false"
+                        data-i18n="theme.light"
+                    >
+                        Light
+                    </button>
+
+                    <button
+                        type="button"
+                        class="themeButton"
+                        data-theme-value="dark"
+                        aria-pressed="false"
+                        data-i18n="theme.dark"
+                    >
+                        Dark
+                    </button>
+
+                </div>
 
 
                 <button
@@ -426,14 +461,6 @@
          ===================================================== -->
 
     <section id="hero" class="hero">
-
-        <!-- Decorative holographic layers; no functional or interactive content. -->
-        <div class="heroHologram" aria-hidden="true">
-            <span class="holoGrid"></span>
-            <span class="holoOrbit holoOrbitOuter"></span>
-            <span class="holoOrbit holoOrbitInner"></span>
-            <span class="holoBeacon"></span>
-        </div>
 
         <div class="container">
 
@@ -2020,6 +2047,8 @@
                             <img
                                 src="./img/favicon.png?v=1"
                                 alt="Mr. Nague"
+                                width="36"
+                                height="36"
                                 data-i18n-alt="accessibility.footerLogoAlt"
                             >
 
