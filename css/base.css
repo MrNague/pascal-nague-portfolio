@@ -51,7 +51,7 @@ h3,
 h4 {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 450;
+    font-weight: var(--weight-display);
     line-height: var(--leading-snug);
     letter-spacing: var(--tracking-display);
     color: var(--ink);

@@ -1,17 +1,9 @@
 /* =========================================================
-   MrNague — design tokens « Rapport d'ingénieur »
+   MrNague — design tokens « Labo de modèle »
    Every component reads these variables; no raw values elsewhere.
    ========================================================= */
 
 /* ---------- Fonts (self-hosted, latin subset, variable) ---------- */
-
-@font-face {
-    font-family: "Fraunces";
-    src: url("../fonts/fraunces-var.woff2") format("woff2");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
 
 @font-face {
     font-family: "Inter Tight";
@@ -31,15 +23,6 @@
 
 /* Metric-adjusted fallbacks: shown while the web fonts load,
    sized to the same box so the layout does not jump, and never Times. */
-
-@font-face {
-    font-family: "Fraunces Fallback";
-    src: local("Georgia");
-    size-adjust: 102%;
-    ascent-override: 95%;
-    descent-override: 25%;
-    line-gap-override: 0%;
-}
 
 @font-face {
     font-family: "Inter Tight Fallback";
@@ -64,7 +47,7 @@
 
 :root {
     /* Families */
-    --font-display: "Fraunces", "Fraunces Fallback", Georgia, serif;
+    --font-display: "Inter Tight", "Inter Tight Fallback", Arial, Helvetica, sans-serif;
     --font-body: "Inter Tight", "Inter Tight Fallback", Arial, Helvetica, sans-serif;
     --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", Consolas, Menlo, monospace;
 
@@ -76,14 +59,17 @@
     --step-2: clamp(1.44rem, 1.28rem + 0.7vw, 1.9rem);
     --step-3: clamp(1.73rem, 1.45rem + 1.25vw, 2.6rem);
     --step-4: clamp(2.2rem, 1.6rem + 2.6vw, 4rem);          /* section titles */
-    --step-5: clamp(2.6rem, 1.7rem + 4.2vw, 5.6rem);        /* hero title */
+    --step-5: clamp(2.6rem, 1.6rem + 4.6vw, 5.75rem);       /* hero title */
     --readout: clamp(2rem, 1.55rem + 2vw, 3.25rem);         /* big mono figures */
 
-    --leading-tight: 1.04;
+    --leading-tight: 1.02;
     --leading-snug: 1.25;
     --leading-body: 1.6;
     --tracking-mono: 0.06em;
-    --tracking-display: -0.02em;
+    --tracking-display: -0.03em;
+    --tracking-hero: -0.035em;
+    --weight-display: 600;
+    --weight-hero: 620;
     --measure: 66ch;
 
     /* Space (4px base) */
@@ -130,48 +116,55 @@
 }
 
 
-/* ---------- Light theme « papier » (default) ---------- */
+/* ---------- Light theme « labo » (default) ---------- */
 
 :root,
 [data-theme="light"] {
     color-scheme: light;
 
-    --paper: #F3EFE6;
-    --surface: #FBF8F1;
-    --ink: #14130F;
-    --ink-muted: #5B574E;
-    --rule-color: #D8D2C4;
-    --rule-ink: #14130F;
+    --paper: #F4F4F1;
+    --surface: #FFFFFF;
+    --ink: #121316;
+    --ink-muted: #565A61;
+    --rule-color: #DADBD6;
+    --rule-ink: #121316;
 
     --accent: #D9480F;          /* large elements: buttons, figures, rules */
-    --accent-text: #B83C0E;     /* small text on paper/surface (AA 4.96:1) */
-    --accent-fill: #B83C0E;     /* fills that carry text, e.g. buttons (5.36:1) */
-    --on-accent: #FBF8F1;
+    --accent-text: #B83C0E;     /* small text on paper/surface (AA 4.9:1) */
+    --accent-fill: #B83C0E;     /* fills that carry text, e.g. buttons */
+    --on-accent: #FFFFFF;
 
     --focus: #B83C0E;
-    --selection: #F6D3C2;
+    --selection: #F7DCCF;
+
+    /* Model-lab visuals: highlighted tokens, empty matrix cells */
+    --tok-hot: #F7DCCF;
+    --cell-empty: #E9EAE6;
 }
 
 
-/* ---------- Dark theme « encre » ---------- */
+/* ---------- Dark theme « labo » ---------- */
 
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --paper: #0F0F0D;
-    --surface: #181816;
-    --ink: #ECE8DF;
-    --ink-muted: #A39E93;
-    --rule-color: #2A2925;
-    --rule-ink: #ECE8DF;
+    --paper: #0D0E10;
+    --surface: #16171A;
+    --ink: #E9EAEC;
+    --ink-muted: #9DA1A8;
+    --rule-color: #2A2C30;
+    --rule-ink: #E9EAEC;
 
     --accent: #FFB020;
     --accent-text: #FFB020;
     --accent-fill: #FFB020;
-    --on-accent: #0F0F0D;
+    --on-accent: #0D0E10;
 
     --focus: #FFB020;
     --selection: #4A3610;
+
+    --tok-hot: #3A2C12;
+    --cell-empty: #1E2023;
 }
 
 /* Follow the OS when the visitor has not chosen a theme. */
@@ -179,19 +172,22 @@
     :root:not([data-theme="light"]) {
         color-scheme: dark;
 
-        --paper: #0F0F0D;
-        --surface: #181816;
-        --ink: #ECE8DF;
-        --ink-muted: #A39E93;
-        --rule-color: #2A2925;
-        --rule-ink: #ECE8DF;
+        --paper: #0D0E10;
+        --surface: #16171A;
+        --ink: #E9EAEC;
+        --ink-muted: #9DA1A8;
+        --rule-color: #2A2C30;
+        --rule-ink: #E9EAEC;
 
         --accent: #FFB020;
         --accent-text: #FFB020;
         --accent-fill: #FFB020;
-        --on-accent: #0F0F0D;
+        --on-accent: #0D0E10;
 
         --focus: #FFB020;
         --selection: #4A3610;
+
+        --tok-hot: #3A2C12;
+        --cell-empty: #1E2023;
     }
 }

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
   <style>
-    .bg { fill: #F3EFE6; } .ink { stroke: #14130F; } .acc { fill: #D9480F; }
-    @media (prefers-color-scheme: dark) { .bg { fill: #0F0F0D; } .ink { stroke: #ECE8DF; } .acc { fill: #FFB020; } }
+    .bg { fill: #F4F4F1; } .ink { stroke: #121316; } .acc { fill: #D9480F; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #0D0E10; } .ink { stroke: #E9EAEC; } .acc { fill: #FFB020; } }
   </style>
   <rect class="bg" width="36" height="36"/>
   <rect class="ink" x="1" y="1" width="34" height="34" stroke-width="2"/>
