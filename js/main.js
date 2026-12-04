@@ -3,35 +3,20 @@
 
 /* =========================================================
    THEME
+   No stored choice: the CSS follows prefers-color-scheme.
+   A click stores "light" or "dark" and sets html[data-theme].
    ========================================================= */
 
 const root = document.documentElement;
-const themeToggle = document.querySelector("#themeToggle");
-
-
-function getStoredTheme() {
-
-    try {
-
-        return localStorage.getItem("theme");
-
-    } catch (_) {
-
-        return null;
-
-    }
-
-}
+const themeButtons = document.querySelectorAll(".themeButton");
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 
 function saveTheme(theme) {
 
     try {
 
-        localStorage.setItem(
-            "theme",
-            theme
-        );
+        localStorage.setItem("theme", theme);
 
     } catch (_) {
 
@@ -42,8 +27,18 @@ function saveTheme(theme) {
 }
 
 
-function getInitialTheme() {
-    return "dark";
+function getActiveTheme() {
+
+    const explicit = root.dataset.theme;
+
+    if (explicit === "light" || explicit === "dark") {
+
+        return explicit;
+
+    }
+
+    return darkQuery.matches ? "dark" : "light";
+
 }
 
 
@@ -116,126 +111,43 @@ function getTranslationsObject() {
 
 
 /* =========================================================
-   THEME BUTTON
+   THEME BUTTONS
    ========================================================= */
 
 function updateThemeButton() {
 
-    if (!themeToggle) {
+    const active = getActiveTheme();
 
-        return;
+    themeButtons.forEach((button) => {
 
-    }
-
-
-    const icon =
-        themeToggle.querySelector(
-            ".themeIcon"
+        button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.themeValue === active)
         );
 
-
-    const dictionary =
-        getTranslationsObject();
-
-
-    const language =
-        getCurrentLanguage();
-
-
-    const isDark =
-        root.dataset.theme === "dark";
-
-
-    if (icon) {
-
-        icon.textContent =
-            isDark
-                ? "☀"
-                : "☾";
-
-    }
-
-
-    if (
-        dictionary &&
-        dictionary[language]
-    ) {
-
-        const labelKey =
-            isDark
-                ? "accessibility.themeLight"
-                : "accessibility.themeDark";
-
-
-        const label =
-            getTranslation(
-                dictionary[language],
-                labelKey
-            );
-
-
-        const title =
-            getTranslation(
-                dictionary[language],
-                "accessibility.changeTheme"
-            );
-
-
-        if (label) {
-
-            themeToggle.setAttribute(
-                "aria-label",
-                label
-            );
-
-        }
-
-
-        if (title) {
-
-            themeToggle.setAttribute(
-                "title",
-                title
-            );
-
-        }
-
-    }
+    });
 
 }
 
 
-root.dataset.theme =
-    getInitialTheme();
+themeButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        const theme = button.dataset.themeValue;
+
+        root.dataset.theme = theme;
+
+        saveTheme(theme);
+
+        updateThemeButton();
+
+    });
+
+});
 
 
-if (themeToggle) {
-
-    themeToggle.addEventListener(
-        "click",
-        () => {
-
-            const newTheme =
-                root.dataset.theme === "dark"
-                    ? "light"
-                    : "dark";
-
-
-            root.dataset.theme =
-                newTheme;
-
-
-            saveTheme(
-                newTheme
-            );
-
-
-            updateThemeButton();
-
-        }
-    );
-
-}
+darkQuery.addEventListener("change", updateThemeButton);
 
 
 updateThemeButton();
@@ -534,21 +446,17 @@ if (
     );
 
 
-    window.addEventListener(
-        "resize",
-        () => {
+    window
+        .matchMedia("(min-width: 64rem)")
+        .addEventListener("change", (event) => {
 
-            if (
-                window.innerWidth >
-                850
-            ) {
+            if (event.matches) {
 
                 closeMenu();
 
             }
 
-        }
-    );
+        });
 
 }
 
@@ -575,9 +483,17 @@ function setActiveLink() {
         "";
 
 
+    const headerHeight =
+        header ? header.offsetHeight : 0;
+
     const scrollPosition =
         window.scrollY +
-        140;
+        headerHeight +
+        48;
+
+    const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
 
 
     sections.forEach(
@@ -608,6 +524,14 @@ function setActiveLink() {
 
         }
     );
+
+
+    if (atBottom && sections.length) {
+
+        currentSection =
+            sections[sections.length - 1].getAttribute("id");
+
+    }
 
 
     menuLinks.forEach(
@@ -641,7 +565,7 @@ function setActiveLink() {
 
                 link.setAttribute(
                     "aria-current",
-                    "page"
+                    "location"
                 );
 
             }
@@ -1108,27 +1032,162 @@ restoreHomeAfterReload();
 
 
 updateThemeButton();
-/* Show persistent content hologram only between the About and footer sections.
-   The existing home artwork and animations are not modified. */
-(() => {
-  const about = document.getElementById("About");
-  const footer = document.querySelector(".footer");
-  if (!about || !footer) return;
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const home = document.getElementById("hero");
-    if (!home) return;
-    const homeFullyExited = home.getBoundingClientRect().bottom <= 0;
-    const aboutReached = about.getBoundingClientRect().top < window.innerHeight;
-    const footerNotVisible = footer.getBoundingClientRect().top >= window.innerHeight;
-    document.body.classList.toggle("robot-section-visible",
-      homeFullyExited && aboutReached && footerNotVisible);
-  };
-  const onScroll = () => {
-    if (!queued) { queued = true; window.requestAnimationFrame(update); }
-  };
-  window.addEventListener("scroll",onScroll,{passive:true});
-  window.addEventListener("resize",onScroll);
-  update();
-})();
+
+
+/* =========================================================
+   YOUTUBE MENU
+   Closes on Escape and on a click outside.
+   ========================================================= */
+
+const youtubeMenu =
+    document.querySelector(".ytMenu");
+
+
+if (youtubeMenu) {
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape" && youtubeMenu.open) {
+
+            youtubeMenu.open = false;
+
+            youtubeMenu.querySelector("summary").focus();
+
+        }
+
+    });
+
+
+    document.addEventListener("click", (event) => {
+
+        if (youtubeMenu.open && !youtubeMenu.contains(event.target)) {
+
+            youtubeMenu.open = false;
+
+        }
+
+    });
+
+}
+
+
+/* =========================================================
+   MOTION
+   Sections fade in once; readouts settle on their value.
+   Nothing runs with prefers-reduced-motion.
+   ========================================================= */
+
+const reduceMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+if (!reduceMotion) {
+
+    const revealTargets =
+        document.querySelectorAll(
+            ".sectionHeader, .aboutGrid, .projectCard, .serviceCard, .skillsLayout, .experienceBlock, .contactLayout"
+        );
+
+
+    /* Only elements below the fold get hidden; a scroll check
+       (no observer) reveals them, so content can never stay hidden. */
+
+    let pending =
+        [...revealTargets].filter(
+            (element) =>
+                element.getBoundingClientRect().top > window.innerHeight
+        );
+
+    pending.forEach((element) => element.classList.add("reveal"));
+
+
+    let revealQueued = false;
+
+    const revealInView = () => {
+
+        revealQueued = false;
+
+        const limit = window.innerHeight * 0.92;
+
+        pending = pending.filter((element) => {
+
+            if (element.getBoundingClientRect().top < limit) {
+
+                element.classList.add("is-visible");
+
+                return false;
+
+            }
+
+            return true;
+
+        });
+
+        if (!pending.length) {
+
+            window.removeEventListener("scroll", onRevealScroll);
+
+        }
+
+    };
+
+    const onRevealScroll = () => {
+
+        if (!revealQueued) {
+
+            revealQueued = true;
+
+            requestAnimationFrame(revealInView);
+
+        }
+
+    };
+
+    window.addEventListener("scroll", onRevealScroll, { passive: true });
+
+    window.addEventListener("resize", onRevealScroll);
+
+
+    /* Readouts count up once, then show the exact published value. */
+
+    const formatReadout = (value, element) => {
+
+        const padded =
+            String(Math.round(value))
+                .padStart(Number(element.dataset.pad || 0), "0");
+
+        return padded.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+    };
+
+
+    document.querySelectorAll("[data-count]").forEach((element) => {
+
+        const target = Number(element.dataset.count);
+        const finalText = element.textContent;
+        const start = performance.now();
+        const duration = 900;
+
+        const tick = (now) => {
+
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            element.textContent =
+                progress < 1
+                    ? formatReadout(target * eased, element)
+                    : finalText;
+
+            if (progress < 1) {
+
+                requestAnimationFrame(tick);
+
+            }
+
+        };
+
+        requestAnimationFrame(tick);
+
+    });
+
+}
