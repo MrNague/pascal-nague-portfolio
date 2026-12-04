@@ -65,6 +65,11 @@ const translations = {
             }
         },
 
+        theme: {
+            light: "Light",
+            dark: "Dark"
+        },
+
         nav: {
             home: "Home",
             about: "About",
@@ -637,6 +642,11 @@ const translations = {
             }
         },
 
+        theme: {
+            light: "Hell",
+            dark: "Dunkel"
+        },
+
         nav: {
             home: "Start",
             about: "Über mich",
@@ -1207,6 +1217,11 @@ const translations = {
                 xing: "Profil Xing",
                 github: "Profil GitHub"
             }
+        },
+
+        theme: {
+            light: "Clair",
+            dark: "Sombre"
         },
 
         nav: {
