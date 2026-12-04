@@ -1761,9 +1761,10 @@
 
                     <p hidden>
 
-                        <label data-i18n="form.honeypot">
-                            Do not fill this out:
-                            <input name="bot-field">
+                        <!-- data-i18n sits on the span: translating the label itself would delete the input -->
+                        <label>
+                            <span data-i18n="form.honeypot">Do not fill this out:</span>
+                            <input name="bot-field" tabindex="-1" autocomplete="off">
                         </label>
 
                     </p>
