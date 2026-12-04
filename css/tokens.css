@@ -1,0 +1,186 @@
+/* =========================================================
+   MrNague — design tokens « Rapport d'ingénieur »
+   Every component reads these variables; no raw values elsewhere.
+   ========================================================= */
+
+/* ---------- Fonts (self-hosted, latin subset, variable) ---------- */
+
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-var.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter Tight";
+    src: url("../fonts/inter-tight-var.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains-mono-var.woff2") format("woff2");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Metric-adjusted fallbacks: shown while the web fonts load,
+   sized to the same box so the layout does not jump, and never Times. */
+
+@font-face {
+    font-family: "Fraunces Fallback";
+    src: local("Georgia");
+    size-adjust: 102%;
+    ascent-override: 95%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Inter Tight Fallback";
+    src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+    size-adjust: 92%;
+    ascent-override: 105%;
+    descent-override: 26%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "JetBrains Mono Fallback";
+    src: local("Consolas"), local("Menlo"), local("Courier New");
+    size-adjust: 100%;
+    ascent-override: 102%;
+    descent-override: 30%;
+    line-gap-override: 0%;
+}
+
+
+/* ---------- Theme-independent tokens ---------- */
+
+:root {
+    /* Families */
+    --font-display: "Fraunces", "Fraunces Fallback", Georgia, serif;
+    --font-body: "Inter Tight", "Inter Tight Fallback", Arial, Helvetica, sans-serif;
+    --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", Consolas, Menlo, monospace;
+
+    /* Fluid type scale (360px → 1440px) */
+    --step--2: clamp(0.69rem, 0.67rem + 0.08vw, 0.75rem);   /* mono labels */
+    --step--1: clamp(0.8rem, 0.77rem + 0.13vw, 0.875rem);   /* captions */
+    --step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);      /* body */
+    --step-1: clamp(1.2rem, 1.12rem + 0.37vw, 1.45rem);
+    --step-2: clamp(1.44rem, 1.28rem + 0.7vw, 1.9rem);
+    --step-3: clamp(1.73rem, 1.45rem + 1.25vw, 2.6rem);
+    --step-4: clamp(2.2rem, 1.6rem + 2.6vw, 4rem);          /* section titles */
+    --step-5: clamp(2.6rem, 1.7rem + 4.2vw, 5.6rem);        /* hero title */
+    --readout: clamp(2rem, 1.55rem + 2vw, 3.25rem);         /* big mono figures */
+
+    --leading-tight: 1.04;
+    --leading-snug: 1.25;
+    --leading-body: 1.6;
+    --tracking-mono: 0.06em;
+    --tracking-display: -0.02em;
+    --measure: 66ch;
+
+    /* Space (4px base) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.5rem;
+    --space-9: clamp(4rem, 3rem + 5vw, 7.5rem);
+
+    /* Grid */
+    --container: 76rem;
+    --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
+    --columns: 12;
+
+    /* Geometry */
+    --radius: 2px;
+    --rule: 1px;
+    --rule-strong: 2px;
+    --tick-major: 10px;
+    --tick-minor: 5px;
+    --tick-step: 8px;
+    --crosshair: 11px;
+
+    /* Motion */
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --dur-fast: 140ms;
+    --dur-base: 320ms;
+    --dur-slow: 900ms;
+}
+
+
+/* ---------- Light theme « papier » (default) ---------- */
+
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+
+    --paper: #F3EFE6;
+    --surface: #FBF8F1;
+    --ink: #14130F;
+    --ink-muted: #5B574E;
+    --rule-color: #D8D2C4;
+    --rule-ink: #14130F;
+
+    --accent: #D9480F;          /* large elements: buttons, figures, rules */
+    --accent-text: #B83C0E;     /* small text on paper/surface (AA 4.96:1) */
+    --accent-fill: #B83C0E;     /* fills that carry text, e.g. buttons (5.36:1) */
+    --on-accent: #FBF8F1;
+
+    --focus: #B83C0E;
+    --selection: #F6D3C2;
+}
+
+
+/* ---------- Dark theme « encre » ---------- */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --paper: #0F0F0D;
+    --surface: #181816;
+    --ink: #ECE8DF;
+    --ink-muted: #A39E93;
+    --rule-color: #2A2925;
+    --rule-ink: #ECE8DF;
+
+    --accent: #FFB020;
+    --accent-text: #FFB020;
+    --accent-fill: #FFB020;
+    --on-accent: #0F0F0D;
+
+    --focus: #FFB020;
+    --selection: #4A3610;
+}
+
+/* Follow the OS when the visitor has not chosen a theme. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+
+        --paper: #0F0F0D;
+        --surface: #181816;
+        --ink: #ECE8DF;
+        --ink-muted: #A39E93;
+        --rule-color: #2A2925;
+        --rule-ink: #ECE8DF;
+
+        --accent: #FFB020;
+        --accent-text: #FFB020;
+        --accent-fill: #FFB020;
+        --on-accent: #0F0F0D;
+
+        --focus: #FFB020;
+        --selection: #4A3610;
+    }
+}
