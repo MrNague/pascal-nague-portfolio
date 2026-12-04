@@ -1293,3 +1293,325 @@
         max-width: calc((100% - 11 * var(--gutter)) / 12 * 8 + 7 * var(--gutter));
     }
 }
+
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+.contactLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8) var(--gutter);
+}
+
+.contactIntro {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+}
+
+.contactLead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+}
+
+/* Availability: static marker, no pulsing dot */
+.contactAvailability {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: var(--rule-strong) solid var(--accent);
+    background: var(--surface);
+    font-size: var(--step--1);
+}
+
+.availabilityDot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.45em;
+    background: var(--accent);
+}
+
+.contactLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+}
+
+.contactLinks a {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: var(--rule-strong);
+    text-underline-offset: 0.3em;
+}
+
+.contactDirect {
+    display: grid;
+    border-top: var(--rule) solid var(--rule-ink);
+}
+
+.contactDirect a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-bottom: var(--rule) solid var(--rule-color);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contactDirect a:hover span:last-child {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: var(--rule-strong);
+    text-underline-offset: 0.25em;
+}
+
+.contactDirectLabel {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+@media (min-width: 40rem) {
+    .contactDirect a {
+        grid-template-columns: 8rem minmax(0, 1fr);
+        align-items: baseline;
+    }
+}
+
+/* Form: a sheet with registration crosses */
+.contactForm {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    padding: var(--space-5) var(--space-4);
+    background: var(--surface);
+    border: var(--rule) solid var(--rule-ink);
+}
+
+.contactForm::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--crosshair) / -2 - var(--rule) / 2);
+    pointer-events: none;
+    --c: var(--ink);
+    --s: var(--crosshair);
+    background:
+        linear-gradient(var(--c), var(--c)) left  calc(var(--s) / 2) top    0 / var(--rule) var(--s),
+        linear-gradient(var(--c), var(--c)) left  0 top    calc(var(--s) / 2) / var(--s) var(--rule),
+        linear-gradient(var(--c), var(--c)) right calc(var(--s) / 2) top    0 / var(--rule) var(--s),
+        linear-gradient(var(--c), var(--c)) right 0 top    calc(var(--s) / 2) / var(--s) var(--rule),
+        linear-gradient(var(--c), var(--c)) left  calc(var(--s) / 2) bottom 0 / var(--rule) var(--s),
+        linear-gradient(var(--c), var(--c)) left  0 bottom calc(var(--s) / 2) / var(--s) var(--rule),
+        linear-gradient(var(--c), var(--c)) right calc(var(--s) / 2) bottom 0 / var(--rule) var(--s),
+        linear-gradient(var(--c), var(--c)) right 0 bottom calc(var(--s) / 2) / var(--s) var(--rule);
+    background-repeat: no-repeat;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+}
+
+.formGroup input,
+.formGroup textarea {
+    background: var(--paper);
+}
+
+.formGroup input:user-invalid,
+.formGroup textarea:user-invalid {
+    border-color: var(--accent-text);
+    border-style: dashed;
+}
+
+.contactSubmit {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.875rem;
+    padding: var(--space-3) var(--space-5);
+    border: var(--rule) solid var(--accent-fill);
+    border-radius: var(--radius);
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    font-weight: 600;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.contactSubmit:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+
+@media (min-width: 40rem) {
+    .formRow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contactForm {
+        padding: var(--space-6);
+    }
+}
+
+@media (min-width: 64rem) {
+
+    .contactLayout {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .contactIntro {
+        grid-column: 1 / span 5;
+    }
+
+    .contactForm {
+        grid-column: 7 / span 6;
+    }
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    position: relative;
+    padding-block: var(--space-8) var(--space-5);
+    border-top: var(--rule) solid var(--rule-ink);
+    background: var(--surface);
+}
+
+/* Graduated ruler along the top edge of the footer */
+.footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--tick-major);
+    background:
+        repeating-linear-gradient(90deg,
+            var(--rule-ink) 0 var(--rule),
+            transparent var(--rule) calc(var(--tick-step) * 10)) top left / 100% var(--tick-major) no-repeat,
+        repeating-linear-gradient(90deg,
+            var(--ink-muted) 0 var(--rule),
+            transparent var(--rule) var(--tick-step)) top left / 100% var(--tick-minor) no-repeat;
+    opacity: 0.55;
+}
+
+.footerGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7) var(--gutter);
+}
+
+.footerBrand {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+}
+
+.footerLogo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 600;
+}
+
+.footerLogo .monogram {
+    width: 3rem;
+    height: 3rem;
+}
+
+.footerBrand p {
+    max-width: 38ch;
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+}
+
+.footerColumn h3 {
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--rule) solid var(--rule-ink);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: 400;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.footerNav,
+.footerSocial {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.footerNav a,
+.footerSocial a,
+.backToTop {
+    justify-self: start;
+    padding-block: var(--space-1);
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 var(--rule-strong);
+    transition: background-size var(--dur-base) var(--ease);
+}
+
+.footerNav a:hover,
+.footerSocial a:hover,
+.backToTop:hover {
+    background-size: 100% var(--rule-strong);
+}
+
+.footerBottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-8);
+    padding-top: var(--space-4);
+    border-top: var(--rule) solid var(--rule-color);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.backToTop {
+    display: inline-flex;
+    gap: var(--space-2);
+    color: var(--ink);
+}
+
+@media (min-width: 48rem) {
+
+    .footerGrid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .footerBrand {
+        grid-column: 1 / span 5;
+    }
+
+    .footerColumn:nth-of-type(2) {
+        grid-column: 7 / span 3;
+    }
+
+    .footerColumn:nth-of-type(3) {
+        grid-column: 10 / span 3;
+    }
+}
