@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototype · Hero « rapport d'ingénieur » · MrNague</title>
+    <meta name="robots" content="noindex">
+    <link rel="preload" href="../fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="./hero.css">
+</head>
+<body>
+
+<section class="board" data-theme="light" aria-labelledby="board-light">
+    <p class="boardLabel" id="board-light">Planche A — thème clair « papier »</p>
+
+    <header class="header">
+        <div class="container headerRow">
+            <a class="brand" href="#hero" aria-label="Pascal Nague — home">
+                <svg class="monogram" viewBox="0 0 36 36" aria-hidden="true">
+                    <rect x="0.5" y="0.5" width="35" height="35" fill="none" stroke="currentColor"/>
+                    <path d="M7 27V9l5 10 5-10v18M20.5 27V9l8 18V9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="square"/>
+                    <rect class="mnAccent" x="30.5" y="29.5" width="3" height="3"/>
+                </svg>
+                <span>Pascal Nague</span>
+            </a>
+
+            <nav class="nav" aria-label="Primary navigation">
+                <ul class="navList">
+                    <li><a href="#hero" aria-current="page">Home</a></li>
+                    <li><a href="#About">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#Services">Areas of Interest</a></li>
+                    <li><a href="#Skills">Skills</a></li>
+                    <li><a href="#Contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="headerUtil">
+                <ul class="utilList" aria-label="Profiles">
+                    <li><a href="https://www.linkedin.com/in/pascal-nague/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://github.com/MrNague" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li>
+                        <details class="ytMenu">
+                            <summary>YouTube</summary>
+                            <ul>
+                                <li><a href="https://www.youtube.com/@Mr_Nague" target="_blank" rel="noopener noreferrer">YouTube · main</a></li>
+                                <li><a href="https://www.youtube.com/@Mr_Nague_DE" target="_blank" rel="noopener noreferrer">YouTube · DE</a></li>
+                                <li><a href="https://www.youtube.com/@Mr_Nague_EN" target="_blank" rel="noopener noreferrer">YouTube · EN</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li><a href="https://www.xing.com/profile/Pascal_Nague" target="_blank" rel="noopener noreferrer">Xing</a></li>
+                </ul>
+
+                <div class="switches">
+                    <div class="segmented" role="group" aria-label="Language selector">
+                        <button type="button" aria-pressed="true">EN</button>
+                        <button type="button" aria-pressed="false">DE</button>
+                        <button type="button" aria-pressed="false">FR</button>
+                    </div>
+                    <div class="segmented" role="group" aria-label="Theme">
+                        <button type="button" aria-pressed="true">Light</button>
+                        <button type="button" aria-pressed="false">Dark</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="container grid12">
+
+            <dl class="reportMeta mono">
+                <div><dt>Doc.</dt><dd>Portfolio · Pascal Nague</dd></div>
+                <div><dt>Affil.</dt><dd>RPTU Kaiserslautern-Landau</dd></div>
+                <div><dt>Loc.</dt><dd>Germany</dd></div>
+            </dl>
+
+            <div class="heroText">
+                <p class="heroBadge mono">Computer Science · AI Consulting · Generative AI</p>
+
+                <h1 class="heroTitle">Hello, I'm Pascal Nague</h1>
+
+                <p class="heroLead">I study Computer Science at RPTU Kaiserslautern-Landau. My projects cover machine learning systems, AI evaluation and software applications. I'm interested in assessing AI use cases, comparing technical options and working toward practical solutions.</p>
+
+                <div class="heroActions">
+                    <a class="button" href="#portfolio">Explore projects <span aria-hidden="true">→</span></a>
+                    <a class="textLink" href="https://github.com/MrNague" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+                </div>
+            </div>
+
+            <dl class="readouts">
+                <div class="readout">
+                    <dt class="readoutKey mono">R1 · Peak throughput</dt>
+                    <dd class="readoutValue"><span data-count="3245" data-sep="&#8239;">3&#8239;245</span><span class="readoutUnit">samples/s</span></dd>
+                    <dd class="readoutNote">Minimal Dataset library, original benchmark with 16 workers · DFKI.</dd>
+                </div>
+                <div class="readout">
+                    <dt class="readoutKey mono">R2 · Food-101 workload</dt>
+                    <dd class="readoutValue"><span data-count="10000" data-sep="&#8239;">10&#8239;000</span><span class="readoutUnit">images</span></dd>
+                    <dd class="readoutNote">Reproducible external validation. PyTorch scaled better on this workload.</dd>
+                </div>
+                <div class="readout">
+                    <dt class="readoutKey mono">R3 · Projects</dt>
+                    <dd class="readoutValue"><span data-count="5" data-pad="2">05</span><span class="readoutUnit">documented</span></dd>
+                    <dd class="readoutNote">Source on GitHub, each with its status and validated limits.</dd>
+                </div>
+            </dl>
+
+            <figure class="heroFigure">
+                <div class="figFrame">
+                    <picture>
+                        <source srcset="../img/fig1-pascal.webp" type="image/webp">
+                        <img src="../img/fig1-pascal.jpg" width="640" height="1053" alt="Pascal Nague, arms crossed, in front of a whiteboard" fetchpriority="high">
+                    </picture>
+                    <span class="cross tl" aria-hidden="true"></span>
+                    <span class="cross tr" aria-hidden="true"></span>
+                    <span class="cross bl" aria-hidden="true"></span>
+                    <span class="cross br" aria-hidden="true"></span>
+                    <ul class="annotations" aria-hidden="true">
+                        <li class="note note1"><span class="noteLabel"><span class="noteIndex">a</span><span class="noteText">Computer Science · RPTU</span></span></li>
+                        <li class="note note2"><span class="noteLabel"><span class="noteIndex">b</span><span class="noteText">Bachelor Project · DFKI</span></span></li>
+                        <li class="note note3"><span class="noteLabel"><span class="noteIndex">c</span><span class="noteText">RPTU Tutor · JustCode Mentor</span></span></li>
+                    </ul>
+                </div>
+                <figcaption class="figCaption">
+                    <span><b>Fig. 1:</b> Pascal Nague</span>
+                    <span class="mono">a–c · profile notes</span>
+                </figcaption>
+                <ol class="legend">
+                    <li><span class="noteIndex">a</span> Computer Science · RPTU</li>
+                    <li><span class="noteIndex">b</span> Bachelor Project · DFKI</li>
+                    <li><span class="noteIndex">c</span> RPTU Tutor · JustCode Mentor</li>
+                </ol>
+            </figure>
+
+        </div>
+    </section>
+</section>
+
+<section class="board" data-theme="dark" aria-labelledby="board-dark">
+    <p class="boardLabel" id="board-dark">Planche B — thème sombre « encre »</p>
+
+    <header class="header">
+        <div class="container headerRow">
+            <a class="brand" href="#hero" aria-label="Pascal Nague — home">
+                <svg class="monogram" viewBox="0 0 36 36" aria-hidden="true">
+                    <rect x="0.5" y="0.5" width="35" height="35" fill="none" stroke="currentColor"/>
+                    <path d="M7 27V9l5 10 5-10v18M20.5 27V9l8 18V9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="square"/>
+                    <rect class="mnAccent" x="30.5" y="29.5" width="3" height="3"/>
+                </svg>
+                <span>Pascal Nague</span>
+            </a>
+
+            <nav class="nav" aria-label="Primary navigation">
+                <ul class="navList">
+                    <li><a href="#hero" aria-current="page">Home</a></li>
+                    <li><a href="#About">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#Services">Areas of Interest</a></li>
+                    <li><a href="#Skills">Skills</a></li>
+                    <li><a href="#Contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="headerUtil">
+                <ul class="utilList" aria-label="Profiles">
+                    <li><a href="https://www.linkedin.com/in/pascal-nague/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://github.com/MrNague" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li>
+                        <details class="ytMenu">
+                            <summary>YouTube</summary>
+                            <ul>
+                                <li><a href="https://www.youtube.com/@Mr_Nague" target="_blank" rel="noopener noreferrer">YouTube · main</a></li>
+                                <li><a href="https://www.youtube.com/@Mr_Nague_DE" target="_blank" rel="noopener noreferrer">YouTube · DE</a></li>
+                                <li><a href="https://www.youtube.com/@Mr_Nague_EN" target="_blank" rel="noopener noreferrer">YouTube · EN</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li><a href="https://www.xing.com/profile/Pascal_Nague" target="_blank" rel="noopener noreferrer">Xing</a></li>
+                </ul>
+
+                <div class="switches">
+                    <div class="segmented" role="group" aria-label="Language selector">
+                        <button type="button" aria-pressed="true">EN</button>
+                        <button type="button" aria-pressed="false">DE</button>
+                        <button type="button" aria-pressed="false">FR</button>
+                    </div>
+                    <div class="segmented" role="group" aria-label="Theme">
+                        <button type="button" aria-pressed="false">Light</button>
+                        <button type="button" aria-pressed="true">Dark</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section  class="hero">
+        <div class="container grid12">
+
+            <dl class="reportMeta mono">
+                <div><dt>Doc.</dt><dd>Portfolio · Pascal Nague</dd></div>
+                <div><dt>Affil.</dt><dd>RPTU Kaiserslautern-Landau</dd></div>
+                <div><dt>Loc.</dt><dd>Germany</dd></div>
+            </dl>
+
+            <div class="heroText">
+                <p class="heroBadge mono">Computer Science · AI Consulting · Generative AI</p>
+
+                <h1 class="heroTitle">Hello, I'm Pascal Nague</h1>
+
+                <p class="heroLead">I study Computer Science at RPTU Kaiserslautern-Landau. My projects cover machine learning systems, AI evaluation and software applications. I'm interested in assessing AI use cases, comparing technical options and working toward practical solutions.</p>
+
+                <div class="heroActions">
+                    <a class="button" href="#portfolio">Explore projects <span aria-hidden="true">→</span></a>
+                    <a class="textLink" href="https://github.com/MrNague" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+                </div>
+            </div>
+
+            <dl class="readouts">
+                <div class="readout">
+                    <dt class="readoutKey mono">R1 · Peak throughput</dt>
+                    <dd class="readoutValue"><span data-count="3245" data-sep="&#8239;">3&#8239;245</span><span class="readoutUnit">samples/s</span></dd>
+                    <dd class="readoutNote">Minimal Dataset library, original benchmark with 16 workers · DFKI.</dd>
+                </div>
+                <div class="readout">
+                    <dt class="readoutKey mono">R2 · Food-101 workload</dt>
+                    <dd class="readoutValue"><span data-count="10000" data-sep="&#8239;">10&#8239;000</span><span class="readoutUnit">images</span></dd>
+                    <dd class="readoutNote">Reproducible external validation. PyTorch scaled better on this workload.</dd>
+                </div>
+                <div class="readout">
+                    <dt class="readoutKey mono">R3 · Projects</dt>
+                    <dd class="readoutValue"><span data-count="5" data-pad="2">05</span><span class="readoutUnit">documented</span></dd>
+                    <dd class="readoutNote">Source on GitHub, each with its status and validated limits.</dd>
+                </div>
+            </dl>
+
+            <figure class="heroFigure">
+                <div class="figFrame">
+                    <picture>
+                        <source srcset="../img/fig1-pascal.webp" type="image/webp">
+                        <img src="../img/fig1-pascal.jpg" width="640" height="1053" alt="Pascal Nague, arms crossed, in front of a whiteboard" loading="lazy">
+                    </picture>
+                    <span class="cross tl" aria-hidden="true"></span>
+                    <span class="cross tr" aria-hidden="true"></span>
+                    <span class="cross bl" aria-hidden="true"></span>
+                    <span class="cross br" aria-hidden="true"></span>
+                    <ul class="annotations" aria-hidden="true">
+                        <li class="note note1"><span class="noteLabel"><span class="noteIndex">a</span><span class="noteText">Computer Science · RPTU</span></span></li>
+                        <li class="note note2"><span class="noteLabel"><span class="noteIndex">b</span><span class="noteText">Bachelor Project · DFKI</span></span></li>
+                        <li class="note note3"><span class="noteLabel"><span class="noteIndex">c</span><span class="noteText">RPTU Tutor · JustCode Mentor</span></span></li>
+                    </ul>
+                </div>
+                <figcaption class="figCaption">
+                    <span><b>Fig. 1:</b> Pascal Nague</span>
+                    <span class="mono">a–c · profile notes</span>
+                </figcaption>
+                <ol class="legend">
+                    <li><span class="noteIndex">a</span> Computer Science · RPTU</li>
+                    <li><span class="noteIndex">b</span> Bachelor Project · DFKI</li>
+                    <li><span class="noteIndex">c</span> RPTU Tutor · JustCode Mentor</li>
+                </ol>
+            </figure>
+
+        </div>
+    </section>
+</section>
+
+<script>
+/* Readouts settle on their final value; skipped with prefers-reduced-motion. */
+(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const format = (n, el) => {
+        const s = String(Math.round(n)).padStart(Number(el.dataset.pad || 0), "0");
+        return el.dataset.sep ? s.replace(/\B(?=(\d{3})+(?!\d))/g, el.dataset.sep) : s;
+    };
+    document.querySelectorAll("[data-count]").forEach((el) => {
+        const target = Number(el.dataset.count);
+        const start = performance.now();
+        const tick = (t) => {
+            const p = Math.min(1, (t - start) / 900);
+            el.textContent = format(target * (1 - Math.pow(1 - p, 3)), el);
+            if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    });
+})();
+</script>
+</body>
+</html>
