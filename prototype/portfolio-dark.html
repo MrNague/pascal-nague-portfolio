@@ -6,7 +6,7 @@
 <title>Prototype · Pascal Nague portfolio</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0B0C">
-<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="icon" href="../img/favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/unbounded-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -298,9 +298,9 @@ section{scroll-margin-top:80px}
 /* footer */
 .footer{padding-block:2.5rem}
 .footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2.5rem}
-.footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
-.footer nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
-.footer nav a:hover{color:var(--ink)}
+.footer nav{display:flex;flex-wrap:wrap;gap:.35rem}
+.footer nav a{display:inline-flex;align-items:center;min-height:40px;padding:.5rem 1rem;border-radius:999px;border:1.5px solid transparent;text-decoration:none;font-size:.95rem;font-weight:500;transition:background .2s,border-color .2s,box-shadow .25s,transform .25s}
+.footer nav a:hover,.footer nav a:focus-visible{background:var(--accent-fill);border-color:var(--accent-fill);box-shadow:0 12px 28px -12px color-mix(in srgb,var(--accent-fill) 80%,transparent);transform:translateY(-2px)}
 .footer .socials{margin-left:auto}
 .footer p{flex-basis:100%;margin:0;color:var(--muted);font-size:.85rem}
 .proto-note{display:inline-block;margin-top:1rem;font-size:.75rem;background:var(--surface-2);border:1px solid var(--line-strong);padding:.4rem .7rem;border-radius:8px}
@@ -333,7 +333,7 @@ section{scroll-margin-top:80px}
 
 <header class="header">
   <div class="wrap">
-    <a class="logo" href="#hero" aria-label="Pascal Nague, home"><img src="../img/avatar-face-96.webp" width="36" height="36" alt="">MrNague</a>
+    <a class="logo" href="#hero" aria-label="Pascal Nague, home"><img src="../img/avatar-logo.webp" width="36" height="36" alt="">MrNague</a>
     <nav class="nav" aria-label="Main">
       <a href="#hero" aria-current="true">Home</a>
       <a href="#About">About</a>
@@ -354,7 +354,7 @@ section{scroll-margin-top:80px}
 
 <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a class="logo" href="#hero"><img src="../img/avatar-face-96.webp" width="36" height="36" alt="">MrNague</a>
+    <a class="logo" href="#hero"><img src="../img/avatar-logo.webp" width="36" height="36" alt="">MrNague</a>
     <button class="burger" type="button" data-close aria-label="Close menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
@@ -700,7 +700,7 @@ section{scroll-margin-top:80px}
 
 <footer class="footer">
   <div class="wrap">
-    <a class="logo" href="#hero"><img src="../img/avatar-face-96.webp" width="36" height="36" alt="">MrNague</a>
+    <a class="logo" href="#hero"><img src="../img/avatar-logo.webp" width="36" height="36" alt="">MrNague</a>
     <nav aria-label="Footer">
       <a href="#About">About</a><a href="#portfolio">Projects</a><a href="#Services">Services</a><a href="#Skills">Skills</a><a href="#Contact">Contact</a>
     </nav>
