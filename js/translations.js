@@ -43,6 +43,9 @@ const translations = {
             closeMenu:
                 "Close navigation menu",
 
+            skip:
+                "Skip to content",
+
             menuLabel:
                 "Menu",
 
@@ -65,6 +68,11 @@ const translations = {
             }
         },
 
+        theme: {
+            light: "Light",
+            dark: "Dark"
+        },
+
         nav: {
             home: "Home",
             about: "About",
@@ -75,6 +83,39 @@ const translations = {
         },
 
         hero: {
+
+            meta: {
+                doc: "Doc.",
+                affiliation: "Affil.",
+                location: "Loc."
+            },
+
+            readouts: {
+                throughput: {
+                    key: "Peak throughput",
+                    unit: "samples/s",
+                    note: "Minimal Dataset library, original benchmark with 16 workers · DFKI."
+                },
+                food: {
+                    key: "Food-101 workload",
+                    unit: "images",
+                    note: "Reproducible external validation. PyTorch scaled better on this workload."
+                },
+                projects: {
+                    key: "Projects",
+                    unit: "documented",
+                    note: "Source on GitHub, each with its status and validated limits."
+                }
+            },
+
+            figure: {
+                alt: "Pascal Nague, arms crossed, in front of a whiteboard",
+                number: "Fig. 1:",
+                legendTitle: "a–c · profile notes",
+                a: "Computer Science · RPTU",
+                b: "Bachelor Project · DFKI",
+                c: "RPTU Tutor · JustCode Mentor"
+            },
 
             badge:
                 "Computer Science · AI Consulting · Generative AI",
@@ -99,6 +140,9 @@ const translations = {
         },
 
         about: {
+
+            tableNumber: "Tab. 1",
+            tableTitle: "Profile summary",
 
             title:
                 "About",
@@ -371,6 +415,39 @@ const translations = {
 
         projects: {
 
+            spec: {
+                role: "Role",
+                stack: "Stack",
+                context: "Context",
+                result: "Result"
+            },
+
+            role: {
+                independent: "Independent project",
+                followUp: "Follow-up to the Bachelor Project"
+            },
+
+            schema: {
+                syntheticData: "synthetic data",
+                notValidated: "not validated",
+                workers: "16 workers",
+                batch: "batch",
+                peak: "peak",
+                manifest: "audio manifest",
+                validation: "validation",
+                report: "report",
+                inDevelopment: "in development",
+                person: "person",
+                filter: "person filter",
+                alert: "alert logic",
+                screenshot: "screenshot",
+                stats: "runtime stats",
+                workerCount: "workers",
+                resolution: "resolution",
+                batchSize: "batch size",
+                workloadDependent: "workload-dependent"
+            },
+
             eyebrow:
                 "Selected work",
 
@@ -384,6 +461,10 @@ const translations = {
                 "View project",
 
             minimal: {
+
+                figure: "Parallel loading from Parquet",
+
+                result: "≈ 3&#8239;245 samples/s with 16 workers in the original benchmark.",
 
                 title:
                     "Minimal Dependency Dataset Library for PyTorch",
@@ -403,6 +484,10 @@ const translations = {
 
             speech: {
 
+                figure: "Evaluation chain for French ASR",
+
+                result: "Manifest validation, WER/CER metrics, reporting and automated tests in place; LLM evaluation in development.",
+
                 title:
                     "Speech & LLM Quality Lab",
 
@@ -421,6 +506,10 @@ const translations = {
 
             food: {
 
+                figure: "Parameter sweep on Food-101",
+
+                result: "PyTorch's DataLoader scaled better on this workload: performance is workload-dependent.",
+
                 title:
                     "Real-World Food-101 DataLoader Benchmark",
 
@@ -431,13 +520,15 @@ const translations = {
                     "External Validation",
 
                 status:
-                    "ML Systems",
+                    "Externally validated",
 
                 description:
                     "External validation of the custom PyTorch data-loading library on a reproducible 10,000-image Food-101 workload. The experiments compare scaling across worker counts, resolutions and batch sizes and demonstrate that DataLoader performance is workload-dependent."
             },
 
             yolo: {
+
+                figure: "From webcam frame to alert",
 
                 title:
                     "YOLO Webcam Detection",
@@ -457,6 +548,10 @@ const translations = {
 
             estate: {
 
+                figure: "Pipeline, from data to interface",
+
+                result: "Prototype on synthetic data; predictions not validated on the real market.",
+
                 title:
                     "ImmoLens",
 
@@ -467,7 +562,7 @@ const translations = {
                     "End-to-End ML",
 
                 status:
-                    "ML Application",
+                    "Synthetic data · not validated",
 
                 description:
                     "End-to-end real-estate ML prototype combining scikit-learn, MLflow, FastAPI and a React/TypeScript frontend. Currently trained on synthetic data; predictions are not validated real-market valuations.",
@@ -615,6 +710,9 @@ const translations = {
             closeMenu:
                 "Navigationsmenü schließen",
 
+            skip:
+                "Zum Inhalt springen",
+
             menuLabel:
                 "Menü",
 
@@ -637,6 +735,11 @@ const translations = {
             }
         },
 
+        theme: {
+            light: "Hell",
+            dark: "Dunkel"
+        },
+
         nav: {
             home: "Start",
             about: "Über mich",
@@ -647,6 +750,39 @@ const translations = {
         },
 
         hero: {
+
+            meta: {
+                doc: "Dok.",
+                affiliation: "Hochschule",
+                location: "Ort"
+            },
+
+            readouts: {
+                throughput: {
+                    key: "Spitzendurchsatz",
+                    unit: "Samples/s",
+                    note: "Minimal-Dataset-Bibliothek, ursprünglicher Benchmark mit 16 Workern · DFKI."
+                },
+                food: {
+                    key: "Food-101-Workload",
+                    unit: "Bilder",
+                    note: "Reproduzierbare externe Validierung. PyTorch skalierte unter dieser Last besser."
+                },
+                projects: {
+                    key: "Projekte",
+                    unit: "dokumentiert",
+                    note: "Quellcode auf GitHub, jeweils mit Status und validierten Grenzen."
+                }
+            },
+
+            figure: {
+                alt: "Pascal Nague mit verschränkten Armen vor einem Whiteboard",
+                number: "Abb. 1:",
+                legendTitle: "a–c · Profilnotizen",
+                a: "Informatik · RPTU",
+                b: "Bachelorprojekt · DFKI",
+                c: "Tutor RPTU · Mentor JustCode"
+            },
 
             badge:
                 "Informatik · KI-Consulting · Generative KI",
@@ -671,6 +807,9 @@ const translations = {
         },
 
         about: {
+
+            tableNumber: "Tab. 1",
+            tableTitle: "Profil im Überblick",
 
             title:
                 "Über mich",
@@ -943,6 +1082,39 @@ const translations = {
 
         projects: {
 
+            spec: {
+                role: "Rolle",
+                stack: "Stack",
+                context: "Kontext",
+                result: "Ergebnis"
+            },
+
+            role: {
+                independent: "Eigenes Projekt",
+                followUp: "Folgestudie zum Bachelorprojekt"
+            },
+
+            schema: {
+                syntheticData: "synth. Daten",
+                notValidated: "nicht validiert",
+                workers: "16 Worker",
+                batch: "Batch",
+                peak: "Spitze",
+                manifest: "Audio-Manifest",
+                validation: "Validierung",
+                report: "Bericht",
+                inDevelopment: "in Arbeit",
+                person: "Person",
+                filter: "Personenfilter",
+                alert: "Alarm-Logik",
+                screenshot: "Screenshot",
+                stats: "Laufzeitstatistik",
+                workerCount: "Worker",
+                resolution: "Auflösung",
+                batchSize: "Batchgröße",
+                workloadDependent: "lastabhängig"
+            },
+
             eyebrow:
                 "Ausgewählte Arbeiten",
 
@@ -956,6 +1128,10 @@ const translations = {
                 "Projekt ansehen",
 
             minimal: {
+
+                figure: "Paralleles Laden aus Parquet",
+
+                result: "≈ 3&#8239;245 Samples/s mit 16 Workern im ursprünglichen Benchmark.",
 
                 title:
                     "Minimal Dependency Dataset-Bibliothek für PyTorch",
@@ -975,6 +1151,10 @@ const translations = {
 
             speech: {
 
+                figure: "Evaluationskette für französische ASR",
+
+                result: "Manifestvalidierung, WER/CER, Berichte und automatisierte Tests vorhanden; LLM-Evaluation in Arbeit.",
+
                 title:
                     "Speech & LLM Quality Lab",
 
@@ -993,6 +1173,10 @@ const translations = {
 
             food: {
 
+                figure: "Parameterstudie auf Food-101",
+
+                result: "Der PyTorch DataLoader skalierte unter dieser Last besser: Die Performance ist lastabhängig.",
+
                 title:
                     "Real-World Food-101 DataLoader-Benchmark",
 
@@ -1003,13 +1187,15 @@ const translations = {
                     "Externe Validierung",
 
                 status:
-                    "ML-Systeme",
+                    "Extern validiert",
 
                 description:
                     "Externe Validierung der eigenen PyTorch-Datenladebibliothek mit einem reproduzierbaren Food-101-Workload von 10.000 Bildern. Die Experimente vergleichen die Skalierung über verschiedene Worker-Zahlen, Auflösungen und Batchgrößen und zeigen die Workload-Abhängigkeit der DataLoader-Performance."
             },
 
             yolo: {
+
+                figure: "Vom Webcam-Bild zum Alarm",
 
                 title:
                     "YOLO Webcam-Erkennung",
@@ -1029,6 +1215,10 @@ const translations = {
 
             estate: {
 
+                figure: "Pipeline, von den Daten zur Oberfläche",
+
+                result: "Prototyp auf synthetischen Daten; Prognosen nicht am realen Markt validiert.",
+
                 title:
                     "ImmoLens",
 
@@ -1039,7 +1229,7 @@ const translations = {
                     "End-to-End ML",
 
                 status:
-                    "ML-Anwendung",
+                    "Synthetische Daten · nicht validiert",
 
                 description:
                     "End-to-End-Prototyp für Immobilienpreisprognosen mit scikit-learn, MLflow, FastAPI und einem React/TypeScript-Frontend. Das Modell nutzt derzeit synthetische Daten; die Prognosen sind nicht am realen Markt validiert.",
@@ -1187,6 +1377,9 @@ const translations = {
             closeMenu:
                 "Fermer le menu de navigation",
 
+            skip:
+                "Aller au contenu",
+
             menuLabel:
                 "Menu",
 
@@ -1209,6 +1402,11 @@ const translations = {
             }
         },
 
+        theme: {
+            light: "Clair",
+            dark: "Sombre"
+        },
+
         nav: {
             home: "Accueil",
             about: "À propos",
@@ -1219,6 +1417,39 @@ const translations = {
         },
 
         hero: {
+
+            meta: {
+                doc: "Doc.",
+                affiliation: "Affil.",
+                location: "Lieu"
+            },
+
+            readouts: {
+                throughput: {
+                    key: "Débit maximal",
+                    unit: "échantillons/s",
+                    note: "Bibliothèque Minimal Dataset, premier benchmark avec 16 workers · DFKI."
+                },
+                food: {
+                    key: "Charge Food-101",
+                    unit: "images",
+                    note: "Validation externe reproductible. PyTorch passe mieux à l'échelle sur cette charge."
+                },
+                projects: {
+                    key: "Projets",
+                    unit: "documentés",
+                    note: "Code source sur GitHub, chacun avec son statut et ses limites validées."
+                }
+            },
+
+            figure: {
+                alt: "Pascal Nague, bras croisés, devant un tableau blanc",
+                number: "Fig. 1 :",
+                legendTitle: "a–c · notes de profil",
+                a: "Informatique · RPTU",
+                b: "Projet de Bachelor · DFKI",
+                c: "Tuteur RPTU · Mentor JustCode"
+            },
 
             badge:
                 "Informatique · Conseil en IA · IA générative",
@@ -1243,6 +1474,9 @@ const translations = {
         },
 
         about: {
+
+            tableNumber: "Tab. 1",
+            tableTitle: "Profil en bref",
 
             title:
                 "À propos",
@@ -1515,6 +1749,39 @@ const translations = {
 
         projects: {
 
+            spec: {
+                role: "Rôle",
+                stack: "Stack",
+                context: "Contexte",
+                result: "Résultat"
+            },
+
+            role: {
+                independent: "Projet personnel",
+                followUp: "Suite du projet de Bachelor"
+            },
+
+            schema: {
+                syntheticData: "données synth.",
+                notValidated: "non validée",
+                workers: "16 workers",
+                batch: "batch",
+                peak: "pic",
+                manifest: "manifest audio",
+                validation: "validation",
+                report: "rapport",
+                inDevelopment: "en développement",
+                person: "personne",
+                filter: "filtre personne",
+                alert: "logique d'alerte",
+                screenshot: "capture",
+                stats: "stats d'exécution",
+                workerCount: "workers",
+                resolution: "résolution",
+                batchSize: "taille de batch",
+                workloadDependent: "dépend de la charge"
+            },
+
             eyebrow:
                 "Travaux sélectionnés",
 
@@ -1528,6 +1795,10 @@ const translations = {
                 "Voir le projet",
 
             minimal: {
+
+                figure: "Chargement parallèle depuis Parquet",
+
+                result: "≈ 3&#8239;245 échantillons/s avec 16 workers lors du premier benchmark.",
 
                 title:
                     "Bibliothèque Minimal Dependency Dataset pour PyTorch",
@@ -1547,6 +1818,10 @@ const translations = {
 
             speech: {
 
+                figure: "Chaîne d'évaluation ASR en français",
+
+                result: "Validation des manifests, WER/CER, rapports et tests automatisés en place ; évaluation LLM en développement.",
+
                 title:
                     "Speech & LLM Quality Lab",
 
@@ -1565,6 +1840,10 @@ const translations = {
 
             food: {
 
+                figure: "Balayage de paramètres sur Food-101",
+
+                result: "Le DataLoader PyTorch passe mieux à l'échelle sur cette charge : les performances dépendent de la charge.",
+
                 title:
                     "Benchmark réel Food-101 DataLoader",
 
@@ -1575,13 +1854,15 @@ const translations = {
                     "Validation externe",
 
                 status:
-                    "Systèmes ML",
+                    "Validé en externe",
 
                 description:
                     "Validation externe de la bibliothèque de chargement PyTorch sur une charge de travail reproductible de 10 000 images Food-101. Les expériences comparent la montée en charge selon le nombre de workers, la résolution et la taille des batches et montrent que les performances du DataLoader dépendent de la charge de travail."
             },
 
             yolo: {
+
+                figure: "De l'image webcam à l'alerte",
 
                 title:
                     "Détection webcam YOLO",
@@ -1601,6 +1882,10 @@ const translations = {
 
             estate: {
 
+                figure: "Pipeline, des données à l'interface",
+
+                result: "Prototype sur données synthétiques ; prédictions non validées sur le marché réel.",
+
                 title:
                     "ImmoLens",
 
@@ -1611,7 +1896,7 @@ const translations = {
                     "ML End-to-End",
 
                 status:
-                    "Application ML",
+                    "Données synthétiques · non validé",
 
                 description:
                     "Prototype ML de bout en bout pour l'estimation immobilière avec scikit-learn, MLflow, FastAPI et une interface React/TypeScript. Le modèle utilise actuellement des données synthétiques ; ses prédictions ne sont pas validées sur le marché réel.",
