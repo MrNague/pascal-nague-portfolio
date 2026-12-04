@@ -1615,3 +1615,24 @@
         grid-column: 10 / span 3;
     }
 }
+
+
+/* =========================================================
+   MOTION: soft reveal, set by js/main.js only when motion is allowed
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+            opacity var(--dur-slow) var(--ease),
+            transform var(--dur-slow) var(--ease);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}

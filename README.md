@@ -13,7 +13,9 @@ I'm a computer science student at RPTU Kaiserslautern-Landau, interested in AI c
 
 ## Website
 
-The site uses HTML, CSS and vanilla JavaScript, without a build step. It includes English, German and French translations, responsive navigation, light and dark themes, and a Netlify contact form.
+The site uses HTML, CSS and vanilla JavaScript, without a build step. It includes English, German and French translations, responsive navigation, light and dark themes (following the system until the visitor picks one), and a Netlify contact form. The visual identity is documented in `docs/brand-guide.md`.
+
+`ai-robot.html` and `js/ai-robot.js` (the former 3D background) are kept in the repository but are no longer loaded by the site.
 
 The homepage content describes my **career direction**, not prior client consulting experience. The six cards under *Areas of Interest* are subjects I study and practice, not commercial services.
 
@@ -26,6 +28,7 @@ Run `python -m http.server 8000`, then open http://localhost:8000/. Netlify Form
 - `index.html`: HTML sections and metadata
 - `css/tokens.css`: design tokens (colours, type scale, spacing) and self-hosted fonts
 - `css/base.css`: reset, typography, forms and layout primitives
+- `css/site.css`: header, hero, project sheets, sections, contact, footer, motion
 - `fonts/`: Fraunces, Inter Tight and JetBrains Mono (latin subset, woff2)
 - `js/main.js`: navigation, language switching and theme controls
 - `js/translations.js`: English, German and French text
