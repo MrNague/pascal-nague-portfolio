@@ -382,3 +382,13 @@ Object.assign(window.I18N.fr, {
   "Scroll tools right": "Faire défiler les outils vers la droite",
   "Automatic scrolling": "Défilement automatique"
 });
+
+Object.assign(window.I18N.de, {
+  "Architecture of the parallel Parquet data loading pipeline": "Architektur der parallelen Parquet-Datenladepipeline",
+  "Food-101 external validation: throughput by worker count and workload-dependent performance": "Externe Food-101-Validierung: Durchsatz nach Worker-Anzahl und workloadabhängige Leistung"
+});
+
+Object.assign(window.I18N.fr, {
+  "Architecture of the parallel Parquet data loading pipeline": "Architecture du pipeline parallèle de chargement des données Parquet",
+  "Food-101 external validation: throughput by worker count and workload-dependent performance": "Validation externe Food-101 : débit selon le nombre de workers et performances dépendantes de la charge"
+});
