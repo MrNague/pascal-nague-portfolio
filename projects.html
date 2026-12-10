@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects | Pascal Nague</title>
-<meta name="description" content="All projects in machine learning, data engineering, model evaluation and computer vision.">
+<title>AI Engineering Projects | Pascal Nague</title>
+<meta name="description" content="Pascal Nague's engineering projects: generative AI evaluation, AI infrastructure, data engineering, machine learning and computer vision.">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0B0C">
@@ -72,7 +72,7 @@
         <h2 class="h2">All projects</h2>
       </div>
       <div>
-        <p class="lead" style="margin:0 0 1.25rem">Every project links to its source code and to the results I measured.</p>
+        <p class="lead" style="margin:0 0 1.25rem">Selected engineering work showing how I turn a problem into a testable solution. Each project links to its source code and documents what was measured.</p>
         <div class="filters" role="group" aria-label="Filter projects">
           <button type="button" aria-pressed="true" data-f="all">All</button>
           <button type="button" aria-pressed="false" data-f="genai" style="--c:var(--c-coral)">Generative AI</button>
@@ -94,7 +94,7 @@
         <div>
           <p class="feature__kicker">Hackathon at 42 Kaiserslautern, November 2026</p>
           <h3>LauternReach</h3>
-          <p>A bus stop nearby does not mean you can catch a bus. LauternReach checks, hour by hour, how many people in Kaiserslautern can actually reach a departure on foot. It combines VRN timetables, 2022 census data and OpenStreetMap walking paths for every 100 m cell of the city.</p>
+          <p>A decision-support project that turns a mobility question into measurable evidence. LauternReach combines VRN timetables, 2022 census data and OpenStreetMap walking paths to evaluate hourly access to buses for each 100 m cell in Kaiserslautern.</p>
           <div class="btns">
             <a class="btn btn--accent" href="https://lauternreach.streamlit.app" target="_blank" rel="noopener noreferrer">Try the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a class="btn" href="https://github.com/MrNague/lauternreach" target="_blank" rel="noopener noreferrer">Source code</a>
@@ -116,7 +116,7 @@
         <div class="proj__body">
           <p class="proj__status">End-to-end ML app</p>
           <h3><a href="https://github.com/MrNague/ImmoLens" target="_blank" rel="noopener noreferrer">ImmoLens</a></h3>
-          <p>Estimates property prices from location and features. The model is tracked with MLflow, served through FastAPI and used in a React interface.</p>
+          <p>An end-to-end ML prototype that turns property features into price estimates, using MLflow, FastAPI and React. Trained on synthetic data; not a validated market valuation tool.</p>
           <ul class="tags"><li>scikit-learn</li><li>MLflow</li><li>FastAPI</li><li>React</li></ul>
         </div>
       </article>
@@ -125,8 +125,8 @@
         <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         <div class="proj__body">
           <p class="proj__status">Bachelor Project, DFKI</p>
-          <h3><a href="https://github.com/MrNague/minimal-dataset-pytorch" target="_blank" rel="noopener noreferrer">Minimal Dataset Library for PyTorch</a></h3>
-          <p>Loads images from Parquet files with parallel workers. It reached more than 3,000 images per second with 16 workers in the original benchmark.</p>
+          <h3><a href="https://github.com/MrNague/minimal-dataset-pytorch" target="_blank" rel="noopener noreferrer">Minimal Dependency Dataset Library for PyTorch</a></h3>
+          <p>An AI infrastructure project at DFKI: a parallel Parquet image-loading pipeline for PyTorch, reaching over 3,000 images per second with 16 workers in the original benchmark.</p>
           <ul class="tags"><li>PyTorch</li><li>Parquet</li><li>Concurrency</li><li>PyPI</li></ul>
         </div>
       </article>
@@ -136,7 +136,7 @@
         <div class="proj__body">
           <p class="proj__status">In progress</p>
           <h3><a href="https://github.com/MrNague/speech-llm-quality-lab" target="_blank" rel="noopener noreferrer">Speech &amp; LLM Quality Lab</a></h3>
-          <p>Measures how well speech recognition handles French, with WER and CER metrics, checked audio data, reports and automated tests. LLM evaluation comes next.</p>
+          <p>A quality-engineering lab for speech and language AI. It currently evaluates French ASR using WER, CER, validated audio data, reports and automated tests. LLM evaluation is the next development focus.</p>
           <ul class="tags"><li>ASR</li><li>WER/CER</li><li>LLM evaluation</li></ul>
         </div>
       </article>
@@ -146,7 +146,7 @@
         <div class="proj__body">
           <p class="proj__status">Computer vision</p>
           <h3><a href="https://github.com/MrNague/yolo-webcam-detection" target="_blank" rel="noopener noreferrer">YOLO Webcam Detection</a></h3>
-          <p>Detects people on a live webcam feed with YOLOv8 and OpenCV, then triggers alerts, saves screenshots and shows live statistics.</p>
+          <p>A real-time computer vision prototype that integrates YOLOv8 and OpenCV into an application with person detection, event alerts, screenshots and live statistics.</p>
           <ul class="tags"><li>YOLOv8</li><li>OpenCV</li><li>Python</li></ul>
         </div>
       </article>
@@ -156,7 +156,7 @@
         <div class="proj__body">
           <p class="proj__status">External validation</p>
           <h3><a href="https://github.com/MrNague/food101-dataloader-benchmark" target="_blank" rel="noopener noreferrer">Food-101 DataLoader Benchmark</a></h3>
-          <p>I tested my loader again on 10k Food-101 images. Here the standard PyTorch DataLoader scaled better, a useful reminder that speed depends on the workload.</p>
+          <p>Independent workload validation on 10,000 Food-101 images. The standard PyTorch DataLoader scaled better here, showing why engineering decisions must be tested beyond the initial benchmark.</p>
           <ul class="tags"><li>PyTorch</li><li>Food-101</li><li>Benchmarking</li></ul>
         </div>
       </article>
