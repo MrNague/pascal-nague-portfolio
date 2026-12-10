@@ -41,3 +41,7 @@ The homepage highlights LauternReach, the DFKI dataset library and Speech & LLM 
 `privacy.html` and `impressum.html` are **drafts, not ready for publication**. Complete the provider postal address, applicable legal details, hosting and form retention, email provider, actual analytics/cookies and transfer safeguards before merging. Review Netlify's DPA and notification settings. The main pages no longer use localStorage; language is propagated via URL parameters. No optional tracking is included in the repository. No cookie banner is necessary if the deployed site actually has no nonessential browser storage; verify in DevTools.
 
 `_headers` defines Netlify security headers, with a stricter CSP for the main pages. The unused legacy AION-7 standalone demo has external dependencies and is outside that CSP; audit it separately. Test HTTPS headers, navigation in all three languages, filters, contact form submission and responsive rendering on a deploy preview before merging.
+
+## Security verification
+
+Run `python scripts/audit_privacy.py` and optionally `--browser` as described in `docs/security-privacy-checklist.md`. The form now makes surname optional and includes client-side length limits; actual provider behavior, retention and legal details still require owner verification.
