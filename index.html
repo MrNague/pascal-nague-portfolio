@@ -308,7 +308,7 @@
       </div>
       <p class="lead" style="margin:0">What I reach for to build, train, test and ship models.</p>
     </div>
-    <div class="marquee" data-repel>
+    <div class="marquee" id="skills-scroll" data-repel tabindex="0" role="region" aria-label="Scrollable tools">
       <div class="track">
         <ul class="tiles" aria-label="Tools">
           <li class="tile"><span class="tile__in"><img src="./img/skills/python-original.svg" width="40" height="40" alt="">Python</span></li>
@@ -327,6 +327,11 @@
           <li class="tile"><span class="tile__in"><img src="./img/skills/java-original.svg" width="40" height="40" alt="">Java</span></li>
         </ul>
       </div>
+    </div>
+    <div class="skill-controls" role="group" aria-label="Tools navigation" hidden>
+      <button class="btn skill-arrow" type="button" data-skill-prev aria-controls="skills-scroll" aria-label="Scroll tools left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+      <button class="btn skill-auto" type="button" data-skill-auto aria-controls="skills-scroll" aria-pressed="false">Automatic scrolling</button>
+      <button class="btn skill-arrow" type="button" data-skill-next aria-controls="skills-scroll" aria-label="Scroll tools right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
     </div>
     <div class="skillcols">
       <ul class="groups">

@@ -28,7 +28,7 @@ Run `python -m http.server 8000`, then open http://localhost:8000/. Netlify Form
 - `index.html`: HTML sections and metadata
 - `css/portfolio.css`: design tokens, layout, components and motion (dark theme)
 - `fonts/`: Unbounded (headings) and Inter Tight (text), self-hosted woff2
-- `js/site.js`: menu, project filters, experience tabs, skills marquee and language switching
+- `js/site.js`: menu, project filters, experience tabs, manual and automatic skills scrolling and language switching
 - `js/i18n.js`: German and French text, keyed by the English text in `index.html`
 - `img/`: local assets
 
