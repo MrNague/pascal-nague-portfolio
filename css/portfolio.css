@@ -326,3 +326,6 @@ section{scroll-margin-top:80px}
 .legal-copy p{color:var(--muted);max-width:72ch;overflow-wrap:anywhere}
 .legal-copy .btn{margin-top:1.5rem}
 .form .form-privacy{margin-top:1rem;font-size:.85rem}
+
+/* Preserve the entire original presentation slides without cropping labels. */
+.proj > img.project-slide{object-fit:contain;background:var(--bg)}
