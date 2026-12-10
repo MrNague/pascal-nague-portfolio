@@ -366,3 +366,19 @@ Object.assign(window.I18N.fr, {
   "Website purpose": "Objet du site",
   "Personal portfolio presenting academic and technical projects and professional interests.": "Portfolio personnel présentant des projets universitaires et techniques ainsi que des intérêts professionnels."
 });
+
+// Skills navigation.
+Object.assign(window.I18N.de, {
+  "Scrollable tools": "Horizontal scrollbare Werkzeuge",
+  "Tools navigation": "Werkzeugnavigation",
+  "Scroll tools left": "Werkzeuge nach links scrollen",
+  "Scroll tools right": "Werkzeuge nach rechts scrollen",
+  "Automatic scrolling": "Automatisches Scrollen"
+});
+Object.assign(window.I18N.fr, {
+  "Scrollable tools": "Outils à défilement horizontal",
+  "Tools navigation": "Navigation des outils",
+  "Scroll tools left": "Faire défiler les outils vers la gauche",
+  "Scroll tools right": "Faire défiler les outils vers la droite",
+  "Automatic scrolling": "Défilement automatique"
+});

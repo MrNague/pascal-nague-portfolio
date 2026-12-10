@@ -209,14 +209,20 @@ section{scroll-margin-top:80px}
 .more p{margin:0;color:var(--muted)}
 
 /* skills marquee */
-.marquee{overflow:hidden;padding-block:1.25rem;margin-inline:calc(var(--pad) * -1);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;width:max-content;animation:scroll 45s linear infinite}
-.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+.marquee{overflow-x:auto;overflow-y:hidden;padding-block:1.25rem;margin-inline:calc(var(--pad) * -1);scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;scroll-behavior:auto}
+.track{display:flex;width:max-content;min-width:100%;padding-inline:var(--pad)}
+@media (hover:hover) and (pointer:fine){.marquee{cursor:grab}.marquee.is-dragging,.marquee.is-dragging *{cursor:grabbing;user-select:none}}
+.marquee img{-webkit-user-drag:none}
+.skill-controls{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin-top:.65rem}
+.skill-controls[hidden]{display:none}
+.skill-controls .btn{min-height:44px;font-size:.85rem;padding:.6rem 1rem;border-color:var(--line-strong)}
+.skill-controls .skill-arrow{width:44px;padding:0;flex:none}
+.skill-auto[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.skill-controls .btn:disabled{opacity:.4;cursor:default;background:transparent;color:var(--ink)}
 .tiles{display:flex;gap:.75rem;list-style:none;margin:0;padding:0 .375rem}
 .tile{flex:none}
 .tile__in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;width:96px;height:96px;font-weight:600;font-size:.82rem;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .tile__in img{width:40px;height:40px}
-@keyframes scroll{to{transform:translateX(-50%)}}
 .skillcols{display:grid;gap:2.5rem;margin-top:3rem}
 @media (min-width:1024px){.skillcols{grid-template-columns:1fr 1fr;gap:4rem}}
 .groups{list-style:none;margin:0;padding:0}
@@ -309,7 +315,6 @@ section{scroll-margin-top:80px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .marquee{overflow-x:auto;-webkit-mask:none;mask:none}
-  .tiles[aria-hidden]{display:none}
 }
 
 /* Additional pages reuse the portfolio's existing design tokens and components. */

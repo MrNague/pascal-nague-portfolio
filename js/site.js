@@ -55,11 +55,83 @@
     });
   });
 
-  // skills: duplicate the list for a seamless loop
-  const track = $('.track'), list = track && $('.tiles', track);
-  if (list) {
-    const copy = list.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.removeAttribute('aria-label');
-    track.append(copy);
+  // Skills: native horizontal scrolling, with optional automatic motion.
+  const scroller = $('#skills-scroll'), controls = $('.skill-controls');
+  if (scroller && controls) {
+    const prev = $('[data-skill-prev]', controls), next = $('[data-skill-next]', controls);
+    const toggle = $('[data-skill-auto]', controls);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let auto = !reduced.matches, visible = false, hovered = false, direction = 1;
+    let raf = 0, last = 0, position = scroller.scrollLeft, drag = null;
+    const max = () => Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    const updateButtons = () => {
+      prev.disabled = scroller.scrollLeft <= 1;
+      next.disabled = scroller.scrollLeft >= max() - 1;
+      toggle.disabled = max() <= 1;
+      toggle.setAttribute('aria-pressed', String(auto && max() > 1));
+    };
+    const stopFrame = () => { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; };
+    const tick = time => {
+      raf = 0;
+      if (!auto || !visible || hovered || document.hidden || max() <= 1) return;
+      if (!last) { last = time; position = scroller.scrollLeft; }
+      const elapsed = Math.min(time - last, 50); last = time;
+      const limit = max();
+      position += direction * elapsed * 0.035;
+      if (position >= limit) { position = limit; direction = -1; }
+      else if (position <= 0) { position = 0; direction = 1; }
+      scroller.scrollLeft = position;
+      raf = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      updateButtons();
+      if (auto && visible && !hovered && !document.hidden && max() > 1) {
+        if (!raf) raf = requestAnimationFrame(tick);
+      } else stopFrame();
+    };
+    const setAuto = value => { auto = value; stopFrame(); sync(); };
+    const move = sign => {
+      setAuto(false);
+      scroller.scrollBy({left:sign * Math.max(112, Math.floor(scroller.clientWidth * .65)), behavior:reduced.matches ? 'instant' : 'smooth'});
+    };
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    toggle.addEventListener('click', () => setAuto(!auto));
+    scroller.addEventListener('scroll', updateButtons, {passive:true});
+    scroller.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; sync(); } });
+    scroller.addEventListener('pointerleave', () => { hovered = false; sync(); });
+    scroller.addEventListener('focusin', () => setAuto(false));
+    scroller.addEventListener('wheel', e => { if (e.deltaX || e.shiftKey) setAuto(false); }, {passive:true});
+    scroller.addEventListener('keydown', e => {
+      if (!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(e.key)) return;
+      e.preventDefault(); setAuto(false);
+      if (e.key === 'Home' || e.key === 'End') scroller.scrollTo({left:e.key === 'Home' ? 0 : max(), behavior:reduced.matches ? 'instant' : 'smooth'});
+      else move(['ArrowLeft','PageUp'].includes(e.key) ? -1 : 1);
+    });
+    scroller.addEventListener('pointerdown', e => {
+      setAuto(false);
+      if (e.pointerType !== 'mouse' || e.button !== 0 || max() <= 1) return;
+      drag = {id:e.pointerId, x:e.clientX, left:scroller.scrollLeft};
+      scroller.classList.add('is-dragging');
+      scroller.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    scroller.addEventListener('pointermove', e => {
+      if (drag && drag.id === e.pointerId) scroller.scrollLeft = drag.left - (e.clientX - drag.x);
+    });
+    const finishDrag = e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      drag = null; scroller.classList.remove('is-dragging');
+      if (scroller.hasPointerCapture(e.pointerId)) scroller.releasePointerCapture(e.pointerId);
+    };
+    ['pointerup','pointercancel','lostpointercapture'].forEach(event => scroller.addEventListener(event, finishDrag));
+    scroller.addEventListener('dragstart', e => e.preventDefault());
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }).observe(scroller);
+    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(scroller);
+    else addEventListener('resize', sync);
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', e => { if (e.matches) setAuto(false); });
+    controls.hidden = false; sync();
   }
 
   // skills: tiles push away from the cursor
@@ -78,7 +150,7 @@
         else if (el.style.transform) el.style.transform = '';
       });
     };
-    zone.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; raf ||= requestAnimationFrame(frame); });
+    zone.addEventListener('pointermove', e => { if (zone.classList.contains('is-dragging')) { items.forEach(el => el.style.transform = ''); return; } px = e.clientX; py = e.clientY; raf ||= requestAnimationFrame(frame); });
     zone.addEventListener('pointerleave', () => items.forEach(el => el.style.transform = ''));
   }
 })();
