@@ -311,3 +311,13 @@ section{scroll-margin-top:80px}
   .marquee{overflow-x:auto;-webkit-mask:none;mask:none}
   .tiles[aria-hidden]{display:none}
 }
+
+/* Additional pages reuse the portfolio's existing design tokens and components. */
+@media (min-width:1024px){.grid--selected{grid-template-columns:repeat(2,1fr)}}
+.standalone{min-height:65vh;padding-top:clamp(7rem,12vw,10rem)}
+.proj > img.yolo-demo{object-fit:contain;background:var(--bg)}
+.legal-copy{max-width:780px}
+.legal-copy h2{margin-top:2rem;font-size:1.35rem}
+.legal-copy p{color:var(--muted);max-width:72ch;overflow-wrap:anywhere}
+.legal-copy .btn{margin-top:1.5rem}
+.form .form-privacy{margin-top:1rem;font-size:.85rem}
