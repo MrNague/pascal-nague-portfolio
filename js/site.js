@@ -33,13 +33,6 @@
     $$('#portfolio [data-cat]').forEach(p => { p.hidden = f !== 'all' && !p.dataset.cat.split(' ').includes(f); });
   }));
 
-  // Keep the existing artwork until each original project slide is available.
-  $('img[data-project-image]').forEach(img => {
-    const candidate = new Image();
-    candidate.onload = () => { img.src = candidate.src; };
-    candidate.src = img.dataset.projectImage;
-  });
-
   // active nav link
   const links = $$('.nav a');
   const io = new IntersectionObserver(es => es.forEach(e => {
