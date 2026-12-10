@@ -36,7 +36,7 @@ Run `python -m http.server 8000`, then open http://localhost:8000/. Netlify Form
 
 ## Project gallery and privacy
 
-The homepage highlights LauternReach, the DFKI dataset library and Speech & LLM Quality Lab. `projects.html` lists all six projects with filters. The YOLO screenshot should be added as `img/projects/yolo-webcam-demo.webp`; the original SVG remains as a fallback until the file is available. The uploaded demo is a static screenshot, not a live webcam request.
+The homepage highlights LauternReach, the DFKI dataset library and Speech & LLM Quality Lab. `projects.html` lists all six projects with filters. The YOLO screenshot is loaded directly from `img/projects/yolo-webcam-demo.jpg` (JPEG). The uploaded demo is a static screenshot, not a live webcam request.
 
 `privacy.html` and `impressum.html` are **drafts, not ready for publication**. Complete the provider postal address, applicable legal details, hosting and form retention, email provider, actual analytics/cookies and transfer safeguards before merging. Review Netlify's DPA and notification settings. The main pages no longer use localStorage; language is propagated via URL parameters. No optional tracking is included in the repository. No cookie banner is necessary if the deployed site actually has no nonessential browser storage; verify in DevTools.
 

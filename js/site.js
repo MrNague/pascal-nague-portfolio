@@ -33,13 +33,6 @@
     $$('#portfolio [data-cat]').forEach(p => { p.hidden = f !== 'all' && !p.dataset.cat.split(' ').includes(f); });
   }));
 
-  // Prefer the real local demo when present; retain the existing illustration until uploaded.
-  $('[data-demo-src]').forEach(img => {
-    const demo = new Image();
-    demo.onload = () => { img.src = demo.src; };
-    demo.src = img.dataset.demoSrc;
-  });
-
   // active nav link
   const links = $$('.nav a');
   const io = new IntersectionObserver(es => es.forEach(e => {
