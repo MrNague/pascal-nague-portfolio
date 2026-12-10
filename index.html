@@ -183,13 +183,6 @@
       </div>
       <div>
         <p class="lead" style="margin:0 0 1.25rem">Every project links to its source code and to the results I measured.</p>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button type="button" aria-pressed="true" data-f="all">All</button>
-          <button type="button" aria-pressed="false" data-f="genai" style="--c:var(--c-coral)">Generative AI</button>
-          <button type="button" aria-pressed="false" data-f="ml" style="--c:var(--c-lime)">Machine learning</button>
-          <button type="button" aria-pressed="false" data-f="data" style="--c:var(--c-cyan)">Data</button>
-          <button type="button" aria-pressed="false" data-f="perf" style="--c:var(--c-amber)">Performance</button>
-        </div>
       </div>
     </div>
 
@@ -219,17 +212,7 @@
       </div>
     </article>
 
-    <div class="grid">
-      <article class="proj" data-cat="ml" style="--c:var(--c-lime)">
-        <img src="./img/projects/immolens.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
-        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        <div class="proj__body">
-          <p class="proj__status">End-to-end ML app</p>
-          <h3><a href="https://github.com/MrNague/ImmoLens" target="_blank" rel="noopener noreferrer">ImmoLens</a></h3>
-          <p>Estimates property prices from location and features. The model is tracked with MLflow, served through FastAPI and used in a React interface.</p>
-          <ul class="tags"><li>scikit-learn</li><li>MLflow</li><li>FastAPI</li><li>React</li></ul>
-        </div>
-      </article>
+    <div class="grid grid--selected">
       <article class="proj" data-cat="perf" style="--c:var(--c-amber)">
         <img src="./img/projects/minimal-dataset.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
         <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -250,31 +233,11 @@
           <ul class="tags"><li>ASR</li><li>WER/CER</li><li>LLM evaluation</li></ul>
         </div>
       </article>
-      <article class="proj" data-cat="ml" style="--c:var(--c-lime)">
-        <img src="./img/projects/yolo.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
-        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        <div class="proj__body">
-          <p class="proj__status">Computer vision</p>
-          <h3><a href="https://github.com/MrNague/yolo-webcam-detection" target="_blank" rel="noopener noreferrer">YOLO Webcam Detection</a></h3>
-          <p>Detects people on a live webcam feed with YOLOv8 and OpenCV, then triggers alerts, saves screenshots and shows live statistics.</p>
-          <ul class="tags"><li>YOLOv8</li><li>OpenCV</li><li>Python</li></ul>
-        </div>
-      </article>
-      <article class="proj" data-cat="perf" style="--c:var(--c-amber)">
-        <img src="./img/projects/food101.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
-        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        <div class="proj__body">
-          <p class="proj__status">External validation</p>
-          <h3><a href="https://github.com/MrNague/food101-dataloader-benchmark" target="_blank" rel="noopener noreferrer">Food-101 DataLoader Benchmark</a></h3>
-          <p>I tested my loader again on 10k Food-101 images. Here the standard PyTorch DataLoader scaled better, a useful reminder that speed depends on the workload.</p>
-          <ul class="tags"><li>PyTorch</li><li>Food-101</li><li>Benchmarking</li></ul>
-        </div>
-      </article>
     </div>
 
     <div class="more">
-      <p>More experiments and source code on GitHub.</p>
-      <a class="btn" href="https://github.com/MrNague" target="_blank" rel="noopener noreferrer">Open my GitHub</a>
+      <p>Explore the complete project collection.</p>
+      <a class="btn" href="./projects.html">View all projects</a>
     </div>
   </div>
 </section>
@@ -409,6 +372,7 @@
         <div class="field full"><label for="sj">Subject</label><input id="sj" name="subject" required></div>
         <div class="field full"><label for="ms">Message</label><textarea id="ms" name="message" required></textarea></div>
       </div>
+      <p class="form-privacy"><span>Information about processing your message:</span> <a href="./privacy.html#contact-data">Privacy notice</a>.</p>
       <button class="btn btn--accent" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
   </div>
@@ -419,7 +383,7 @@
   <div class="wrap">
     <a class="logo" href="#hero"><img src="./img/avatar-logo.webp" width="36" height="36" alt="">MrNague</a>
     <nav aria-label="Footer">
-      <a href="#About">About</a><a href="#portfolio">Projects</a><a href="#Services">Services</a><a href="#Skills">Skills</a><a href="#Contact">Contact</a>
+      <a href="#About">About</a><a href="#portfolio">Projects</a><a href="#Services">Services</a><a href="#Skills">Skills</a><a href="#Contact">Contact</a><a href="./privacy.html">Privacy &amp; cookies</a><a href="./impressum.html">Legal notice</a>
     </nav>
     <div class="socials" data-socials></div>
     <p>© 2026 Pascal Nague</p>
