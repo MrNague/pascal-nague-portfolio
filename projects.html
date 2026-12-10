@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Pascal Nague</title>
+<meta name="description" content="All projects in machine learning, data engineering, model evaluation and computer vision.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://portfolio.naguepc.de/projects.html">
+<link rel="icon" href="./img/favicon.ico?v=2" sizes="any">
+<link rel="stylesheet" href="./css/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="./index.html#hero" aria-label="Pascal Nague, home"><img src="./img/avatar-logo.webp" width="36" height="36" alt="">MrNague</a>
+    <nav class="nav" aria-label="Main">
+      <a href="./index.html#hero">Home</a>
+      <a href="./index.html#About">About</a>
+      <a href="./index.html#Services">Services</a>
+      <a href="./projects.html" aria-current="page">Projects</a>
+      <a href="./index.html#Experience">Experience</a>
+      <a href="./index.html#Skills">Skills</a>
+      <a href="./index.html#Contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M9 17h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu__top">
+    <a class="logo" href="./index.html#hero"><img src="./img/avatar-logo.webp" width="36" height="36" alt="">MrNague</a>
+    <button class="burger" type="button" data-close aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="menu__body">
+    <ol>
+      <li><a href="./index.html#hero">Home</a></li>
+      <li><a href="./index.html#About">About</a></li>
+      <li><a href="./index.html#Services">Services</a></li>
+      <li><a href="./projects.html" aria-current="page">Projects</a></li>
+      <li><a href="./index.html#Experience">Experience</a></li>
+      <li><a href="./index.html#Skills">Skills</a></li>
+      <li><a href="./index.html#Contact">Contact</a></li>
+    </ol>
+    <div class="menu__side">
+      <p>AI Consulting &amp; Engineering with Generative AI</p>
+      <div class="socials" data-socials></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section id="portfolio" class="section standalone">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="eyebrow">Projects</p>
+        <h2 class="h2">All projects</h2>
+      </div>
+      <div>
+        <p class="lead" style="margin:0 0 1.25rem">Every project links to its source code and to the results I measured.</p>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" aria-pressed="true" data-f="all">All</button>
+          <button type="button" aria-pressed="false" data-f="genai" style="--c:var(--c-coral)">Generative AI</button>
+          <button type="button" aria-pressed="false" data-f="ml" style="--c:var(--c-lime)">Machine learning</button>
+          <button type="button" aria-pressed="false" data-f="data" style="--c:var(--c-cyan)">Data</button>
+          <button type="button" aria-pressed="false" data-f="perf" style="--c:var(--c-amber)">Performance</button>
+        </div>
+      </div>
+    </div>
+
+    <article class="feature" data-cat="data" style="--c:var(--c-cyan)">
+      <figure class="feature__media">
+        <picture>
+          <source type="image/webp" srcset="./img/lauternreach-talk-800.webp 800w, ./img/lauternreach-talk.webp 1400w" sizes="(min-width:1280px) 1144px, 100vw">
+          <img src="./img/lauternreach-talk-800.jpg" srcset="./img/lauternreach-talk-800.jpg 800w, ./img/lauternreach-talk.jpg 1400w" sizes="(min-width:1280px) 1144px, 100vw" width="1400" height="933" alt="Pascal presenting LauternReach maps of bus accessibility in Kaiserslautern to an audience" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <div class="feature__body">
+        <div>
+          <p class="feature__kicker">Hackathon at 42 Kaiserslautern, November 2026</p>
+          <h3>LauternReach</h3>
+          <p>A bus stop nearby does not mean you can catch a bus. LauternReach checks, hour by hour, how many people in Kaiserslautern can actually reach a departure on foot. It combines VRN timetables, 2022 census data and OpenStreetMap walking paths for every 100 m cell of the city.</p>
+          <div class="btns">
+            <a class="btn btn--accent" href="https://lauternreach.streamlit.app" target="_blank" rel="noopener noreferrer">Try the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn" href="https://github.com/MrNague/lauternreach" target="_blank" rel="noopener noreferrer">Source code</a>
+          </div>
+        </div>
+        <ul class="kpis">
+          <li style="--c:var(--c-cyan)"><b>97%</b><span>reach a bus within 25 minutes on Friday at noon</span></li>
+          <li style="--c:var(--c-coral)"><b>79%</b><span>at 11 pm, about one resident in five left out</span></li>
+          <li style="--c:var(--c-mint)"><b>99k+</b><span>residents analysed</span></li>
+          <li style="--c:var(--c-lime)"><b>9/9</b><span>unit tests and 11/11 data checks passing</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="grid">
+      <article class="proj" data-cat="ml" style="--c:var(--c-lime)">
+        <img src="./img/projects/immolens.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
+        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="proj__body">
+          <p class="proj__status">End-to-end ML app</p>
+          <h3><a href="https://github.com/MrNague/ImmoLens" target="_blank" rel="noopener noreferrer">ImmoLens</a></h3>
+          <p>Estimates property prices from location and features. The model is tracked with MLflow, served through FastAPI and used in a React interface.</p>
+          <ul class="tags"><li>scikit-learn</li><li>MLflow</li><li>FastAPI</li><li>React</li></ul>
+        </div>
+      </article>
+      <article class="proj" data-cat="perf" style="--c:var(--c-amber)">
+        <img src="./img/projects/minimal-dataset.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
+        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="proj__body">
+          <p class="proj__status">Bachelor Project, DFKI</p>
+          <h3><a href="https://github.com/MrNague/minimal-dataset-pytorch" target="_blank" rel="noopener noreferrer">Minimal Dataset Library for PyTorch</a></h3>
+          <p>Loads images from Parquet files with parallel workers. It reached more than 3,000 images per second with 16 workers in the original benchmark.</p>
+          <ul class="tags"><li>PyTorch</li><li>Parquet</li><li>Concurrency</li><li>PyPI</li></ul>
+        </div>
+      </article>
+      <article class="proj" data-cat="genai" style="--c:var(--c-coral)">
+        <img src="./img/projects/speech-llm.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
+        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="proj__body">
+          <p class="proj__status">In progress</p>
+          <h3><a href="https://github.com/MrNague/speech-llm-quality-lab" target="_blank" rel="noopener noreferrer">Speech &amp; LLM Quality Lab</a></h3>
+          <p>Measures how well speech recognition handles French, with WER and CER metrics, checked audio data, reports and automated tests. LLM evaluation comes next.</p>
+          <ul class="tags"><li>ASR</li><li>WER/CER</li><li>LLM evaluation</li></ul>
+        </div>
+      </article>
+      <article class="proj" data-cat="ml" style="--c:var(--c-lime)">
+        <img class="yolo-demo" src="./img/projects/yolo.svg" data-demo-src="./img/projects/yolo-webcam-demo.webp" width="640" height="480" alt="YOLOv8 webcam demonstration with detection boxes, confidence scores and a distance warning" loading="lazy" decoding="async">
+        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="proj__body">
+          <p class="proj__status">Computer vision</p>
+          <h3><a href="https://github.com/MrNague/yolo-webcam-detection" target="_blank" rel="noopener noreferrer">YOLO Webcam Detection</a></h3>
+          <p>Detects people on a live webcam feed with YOLOv8 and OpenCV, then triggers alerts, saves screenshots and shows live statistics.</p>
+          <ul class="tags"><li>YOLOv8</li><li>OpenCV</li><li>Python</li></ul>
+        </div>
+      </article>
+      <article class="proj" data-cat="perf" style="--c:var(--c-amber)">
+        <img src="./img/projects/food101.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
+        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="proj__body">
+          <p class="proj__status">External validation</p>
+          <h3><a href="https://github.com/MrNague/food101-dataloader-benchmark" target="_blank" rel="noopener noreferrer">Food-101 DataLoader Benchmark</a></h3>
+          <p>I tested my loader again on 10k Food-101 images. Here the standard PyTorch DataLoader scaled better, a useful reminder that speed depends on the workload.</p>
+          <ul class="tags"><li>PyTorch</li><li>Food-101</li><li>Benchmarking</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="more">
+      <a class="btn" href="./index.html#portfolio">Back to selected work</a>
+      <a class="btn" href="https://github.com/MrNague" target="_blank" rel="noopener noreferrer">Open my GitHub</a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="./index.html#hero"><img src="./img/avatar-logo.webp" width="36" height="36" alt="">MrNague</a>
+    <nav aria-label="Footer">
+      <a href="./index.html#About">About</a><a href="./projects.html">Projects</a><a href="./index.html#Services">Services</a><a href="./index.html#Skills">Skills</a><a href="./index.html#Contact">Contact</a><a href="./privacy.html">Privacy &amp; cookies</a><a href="./impressum.html">Legal notice</a>
+    </nav>
+    <div class="socials" data-socials></div>
+    <p>© 2026 Pascal Nague</p>
+  </div>
+</footer>
+
+<template id="socials">
+  <a href="https://github.com/MrNague" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+  <a href="https://www.linkedin.com/in/pascal-nague/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+  <a href="https://www.youtube.com/@Mr_Nague" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.27 5 12 5 12 5s-6.27 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.73 19 12 19 12 19s6.27 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+  <a href="mailto:naguepascal5@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></a>
+</template>
+
+<script src="./js/i18n.js" defer></script>
+<script src="./js/site.js" defer></script>
+</body>
+</html>

@@ -306,3 +306,63 @@ window.I18N = {
     "Footer": "Pied de page"
   }
 };
+
+// Additional project and legal-page translations.
+Object.assign(window.I18N.de, {
+  "Explore the complete project collection.": "Entdecke alle Projekte.",
+  "View all projects": "Alle Projekte ansehen",
+  "All projects": "Alle Projekte",
+  "Back to selected work": "Zurück zur Projektauswahl",
+  "Privacy & cookies": "Datenschutz & Cookies",
+  "Legal notice": "Impressum",
+  "Information about processing your message:": "Informationen zur Verarbeitung deiner Nachricht:",
+  "Privacy notice": "Datenschutzerklärung",
+  "YOLOv8 webcam demonstration with detection boxes, confidence scores and a distance warning": "YOLOv8-Webcam-Demo mit Erkennungsrahmen, Konfidenzwerten und Abstandswarnung",
+  "Draft for verification before publication. The postal address, actual retention periods, hosting settings and transfer safeguards must be confirmed.": "Entwurf zur Prüfung vor Veröffentlichung. Postanschrift, tatsächliche Speicherfristen, Hosting-Einstellungen und Garantien für Drittlandübermittlungen sind zu bestätigen.",
+  "Controller": "Verantwortlicher",
+  "Postal address: to be supplied by the site owner before publication.": "Postanschrift: vom Betreiber vor Veröffentlichung zu ergänzen.",
+  "Hosting and technical access data": "Hosting und technische Zugriffsdaten",
+  "The portfolio uses Netlify hosting. Delivery and security of the site may involve IP addresses, request times, requested URLs, browser details and technical logs. The intended legal basis is Article 6(1)(f) GDPR (secure and reliable delivery). Netlify and its service providers may process data outside the EEA; applicable transfer safeguards and actual log retention must be confirmed in the hosting agreement.": "Das Portfolio nutzt Netlify-Hosting. Bereitstellung und Sicherheit können die Verarbeitung von IP-Adressen, Abrufzeit, URLs, Browserdaten und technischen Protokollen erfordern. Vorgesehene Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer, zuverlässiger Betrieb). Netlify und seine Dienstleister können Daten außerhalb des EWR verarbeiten; Transfergarantien und tatsächliche Protokollfristen sind anhand des Hosting-Vertrags zu bestätigen.",
+  "Contact form and email": "Kontaktformular und E-Mail",
+  "If you contact me, your name, email address, subject and message are processed to respond to your request. The form uses Netlify Forms; email is handled through the email provider. The intended basis is Article 6(1)(b) GDPR for pre-contractual requests, or Article 6(1)(f) for other correspondence. Providing these data is voluntary but necessary to respond through the selected channel. Messages should be deleted when no longer needed, subject to statutory retention duties; the actual deletion schedule must be confirmed.": "Bei Kontaktaufnahme werden Name, E-Mail-Adresse, Betreff und Nachricht verarbeitet, um die Anfrage zu beantworten. Das Formular nutzt Netlify Forms; E-Mails werden über den E-Mail-Anbieter verarbeitet. Vorgesehene Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b DSGVO bei vorvertraglichen Anfragen oder lit. f bei sonstiger Korrespondenz. Die Angabe ist freiwillig, jedoch für die Antwort über den gewählten Kanal erforderlich. Nachrichten sind nach Zweckerfüllung vorbehaltlich gesetzlicher Aufbewahrungspflichten zu löschen; die tatsächlichen Löschfristen sind zu bestätigen.",
+  "Cookies and browser storage": "Cookies und Browserspeicher",
+  "The main portfolio pages do not intentionally set cookies, use tracking scripts or store language preferences in your browser. The language is taken from your browser or the page URL. Hosting-level cookies and services must be checked before this statement is final. No optional tracking is enabled by the portfolio code.": "Die Hauptseiten des Portfolios setzen bewusst keine Cookies, nutzen keine Tracking-Skripte und speichern die Sprache nicht im Browser. Die Sprache ergibt sich aus dem Browser oder der Seiten-URL. Hostingseitige Cookies und Dienste sind vor Abschluss dieser Erklärung zu prüfen. Der Portfolio-Code aktiviert kein optionales Tracking.",
+  "External services": "Externe Dienste",
+  "Fonts and project images on the main pages are hosted locally. Links to GitHub, LinkedIn, YouTube and project demos lead to independent services with their own privacy policies. The legacy AION-7 demo, if opened directly, loads Three.js from jsDelivr; it is not embedded in the portfolio.": "Schriftarten und Projektbilder der Hauptseiten werden lokal bereitgestellt. Links zu GitHub, LinkedIn, YouTube und Projektdemos führen zu eigenständigen Diensten mit eigenen Datenschutzhinweisen. Die frühere AION-7-Demo lädt bei direktem Aufruf Three.js von jsDelivr; sie ist nicht in das Portfolio eingebunden.",
+  "Your rights": "Deine Rechte",
+  "Depending on the circumstances, you may request access, rectification, erasure, restriction or portability of your data, object to processing based on legitimate interests, withdraw any consent and complain to a competent data protection authority. Contact the controller using the email above.": "Je nach Voraussetzungen bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit, Widerspruch gegen Verarbeitung auf Grundlage berechtigter Interessen, Widerruf einer Einwilligung und Beschwerde bei einer zuständigen Datenschutzaufsichtsbehörde. Kontakt über die oben genannte E-Mail-Adresse.",
+  "Back to home": "Zurück zur Startseite",
+  "Draft: the legally required provider details must be checked and completed before publication.": "Entwurf: Die gesetzlich erforderlichen Anbieterangaben sind vor Veröffentlichung zu prüfen und zu ergänzen.",
+  "Site owner": "Anbieter",
+  "Website purpose": "Zweck der Website",
+  "Personal portfolio presenting academic and technical projects and professional interests.": "Persönliches Portfolio zur Vorstellung akademischer und technischer Projekte sowie beruflicher Interessen."
+});
+Object.assign(window.I18N.fr, {
+  "Explore the complete project collection.": "Découvrir l’ensemble des projets.",
+  "View all projects": "Voir tous les projets",
+  "All projects": "Tous les projets",
+  "Back to selected work": "Retour aux projets sélectionnés",
+  "Privacy & cookies": "Confidentialité et cookies",
+  "Legal notice": "Mentions légales",
+  "Information about processing your message:": "Informations sur le traitement de votre message :",
+  "Privacy notice": "Politique de confidentialité",
+  "YOLOv8 webcam demonstration with detection boxes, confidence scores and a distance warning": "Démonstration webcam YOLOv8 avec cadres de détection, scores de confiance et alerte de distance",
+  "Draft for verification before publication. The postal address, actual retention periods, hosting settings and transfer safeguards must be confirmed.": "Brouillon à vérifier avant publication. L’adresse postale, les durées réelles de conservation, les paramètres d’hébergement et les garanties de transfert doivent être confirmés.",
+  "Controller": "Responsable du traitement",
+  "Postal address: to be supplied by the site owner before publication.": "Adresse postale : à compléter par le responsable avant publication.",
+  "Hosting and technical access data": "Hébergement et données techniques",
+  "The portfolio uses Netlify hosting. Delivery and security of the site may involve IP addresses, request times, requested URLs, browser details and technical logs. The intended legal basis is Article 6(1)(f) GDPR (secure and reliable delivery). Netlify and its service providers may process data outside the EEA; applicable transfer safeguards and actual log retention must be confirmed in the hosting agreement.": "Le portfolio utilise l’hébergement Netlify. La fourniture et la sécurité du site peuvent nécessiter le traitement de l’adresse IP, de l’heure de consultation, des URL, des informations du navigateur et des journaux techniques. La base envisagée est l’article 6, paragraphe 1, point f du RGPD (fonctionnement sûr et fiable). Netlify et ses prestataires peuvent traiter des données hors EEE ; les garanties de transfert et la durée réelle des journaux doivent être confirmées dans le contrat.",
+  "Contact form and email": "Formulaire de contact et e-mail",
+  "If you contact me, your name, email address, subject and message are processed to respond to your request. The form uses Netlify Forms; email is handled through the email provider. The intended basis is Article 6(1)(b) GDPR for pre-contractual requests, or Article 6(1)(f) for other correspondence. Providing these data is voluntary but necessary to respond through the selected channel. Messages should be deleted when no longer needed, subject to statutory retention duties; the actual deletion schedule must be confirmed.": "En cas de contact, le nom, l’adresse e-mail, l’objet et le message sont traités pour répondre à la demande. Le formulaire utilise Netlify Forms ; les e-mails sont traités par le fournisseur de messagerie. La base envisagée est l’article 6, paragraphe 1, point b du RGPD pour les demandes précontractuelles, ou le point f pour les autres échanges. La fourniture est facultative mais nécessaire à la réponse par le canal choisi. Les messages doivent être supprimés lorsqu’ils ne sont plus nécessaires, sous réserve des obligations légales ; les délais réels doivent être confirmés.",
+  "Cookies and browser storage": "Cookies et stockage navigateur",
+  "The main portfolio pages do not intentionally set cookies, use tracking scripts or store language preferences in your browser. The language is taken from your browser or the page URL. Hosting-level cookies and services must be checked before this statement is final. No optional tracking is enabled by the portfolio code.": "Les pages principales du portfolio ne déposent volontairement aucun cookie, n’utilisent pas de scripts de suivi et ne stockent pas les préférences linguistiques dans le navigateur. La langue provient du navigateur ou de l’URL. Les cookies et services de l’hébergeur doivent être vérifiés avant validation. Le code du portfolio n’active aucun suivi facultatif.",
+  "External services": "Services externes",
+  "Fonts and project images on the main pages are hosted locally. Links to GitHub, LinkedIn, YouTube and project demos lead to independent services with their own privacy policies. The legacy AION-7 demo, if opened directly, loads Three.js from jsDelivr; it is not embedded in the portfolio.": "Les polices et images des pages principales sont hébergées localement. Les liens vers GitHub, LinkedIn, YouTube et les démonstrations mènent à des services indépendants ayant leurs propres politiques. L’ancienne démonstration AION-7 charge Three.js depuis jsDelivr en cas d’ouverture directe ; elle n’est pas intégrée au portfolio.",
+  "Your rights": "Vos droits",
+  "Depending on the circumstances, you may request access, rectification, erasure, restriction or portability of your data, object to processing based on legitimate interests, withdraw any consent and complain to a competent data protection authority. Contact the controller using the email above.": "Selon les circonstances, vous disposez de droits d’accès, de rectification, d’effacement, de limitation et de portabilité, d’opposition au traitement fondé sur l’intérêt légitime, de retrait du consentement et de réclamation auprès d’une autorité de protection des données compétente. Contactez le responsable à l’adresse e-mail ci-dessus.",
+  "Back to home": "Retour à l’accueil",
+  "Draft: the legally required provider details must be checked and completed before publication.": "Brouillon : les informations légales obligatoires doivent être vérifiées et complétées avant publication.",
+  "Site owner": "Éditeur du site",
+  "Website purpose": "Objet du site",
+  "Personal portfolio presenting academic and technical projects and professional interests.": "Portfolio personnel présentant des projets universitaires et techniques ainsi que des intérêts professionnels."
+});
