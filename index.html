@@ -371,13 +371,13 @@
       <h3>Send a message</h3>
       <p>Tell me a little about your project or role.</p>
       <div class="fields">
-        <div class="field"><label for="fn">First name</label><input id="fn" name="firstname" autocomplete="given-name" required></div>
-        <div class="field"><label for="ln">Last name</label><input id="ln" name="lastname" autocomplete="family-name" required></div>
-        <div class="field full"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
-        <div class="field full"><label for="sj">Subject</label><input id="sj" name="subject" required></div>
-        <div class="field full"><label for="ms">Message</label><textarea id="ms" name="message" required></textarea></div>
+        <div class="field"><label for="fn">First name</label><input id="fn" name="firstname" autocomplete="given-name" maxlength="100" required></div>
+        <div class="field"><label for="ln">Last name (optional)</label><input id="ln" name="lastname" autocomplete="family-name" maxlength="100"></div>
+        <div class="field full"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="field full"><label for="sj">Subject</label><input id="sj" name="subject" maxlength="200" required></div>
+        <div class="field full"><label for="ms">Message</label><textarea id="ms" name="message" maxlength="5000" required></textarea></div>
       </div>
-      <p class="form-privacy"><span>Information about processing your message:</span> <a href="./privacy.html#contact-data">Privacy notice</a>.</p>
+      <p class="form-privacy"><span>Information about processing your message:</span> <a href="./privacy.html#contact-data">Privacy notice</a>. <span>Please do not include passwords, identity documents or other sensitive information.</span></p>
       <button class="btn btn--accent" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
   </div>
