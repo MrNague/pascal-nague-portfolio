@@ -187,7 +187,7 @@
     blocks.forEach(([el, en]) => { el.innerHTML = t(en); });
     texts.forEach(([n, en, a, b]) => { n.nodeValue = a + t(en) + b; });
     attrs.forEach(([el, a, en]) => el.setAttribute(a, t(en)));
-    metas.forEach((m, i) => { m.content = lang === 'en' ? metaEn[i] : (d['meta.description'] || metaEn[i]); });
+    metas.forEach((m, i) => { m.content = t(metaEn[i]); });
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', LOCALE[lang]);
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     // Propagate the language only through internal page URLs; no browser storage.

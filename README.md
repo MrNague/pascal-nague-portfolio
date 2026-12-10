@@ -2,7 +2,7 @@
 
 Personal website: https://portfolio.naguepc.de/
 
-I'm a computer science student at RPTU Kaiserslautern-Landau, interested in AI consulting and the assessment of practical AI use cases. This site presents my technical work, university experience and current interests.
+**AI Consulting & Engineering with Generative AI** is my professional focus. As a computer science student at RPTU Kaiserslautern-Landau, I approach AI through use-case assessment, solution design, engineering and evidence-based evaluation. This portfolio documents projects, measured results and experience that support that focus.
 
 ## Projects
 
@@ -17,7 +17,7 @@ The site uses HTML, CSS and vanilla JavaScript, without a build step. It include
 
 `ai-robot.html` and `js/ai-robot.js` (the former 3D background) are kept in the repository but are no longer loaded by the site.
 
-The homepage content describes my **career direction**, not prior client consulting experience. The six cards under *Services* are subjects I study and practice, not commercial services.
+The homepage describes my professional positioning and areas of practice, not a claim of prior paid client consulting or production deployment experience. The six cards under *Services* describe focus areas, grounded in existing projects and ongoing learning.
 
 ## Local preview
 
