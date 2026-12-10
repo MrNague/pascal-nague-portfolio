@@ -33,6 +33,13 @@
     $$('#portfolio [data-cat]').forEach(p => { p.hidden = f !== 'all' && !p.dataset.cat.split(' ').includes(f); });
   }));
 
+  // Prefer the real local demo when present; retain the existing illustration until uploaded.
+  $('[data-demo-src]').forEach(img => {
+    const demo = new Image();
+    demo.onload = () => { img.src = demo.src; };
+    demo.src = img.dataset.demoSrc;
+  });
+
   // active nav link
   const links = $$('.nav a');
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -56,13 +63,15 @@
   });
 
   // skills: duplicate the list for a seamless loop
-  const track = $('.track'), list = $('.tiles', track);
-  const copy = list.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.removeAttribute('aria-label');
-  track.append(copy);
+  const track = $('.track'), list = track && $('.tiles', track);
+  if (list) {
+    const copy = list.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.removeAttribute('aria-label');
+    track.append(copy);
+  }
 
   // skills: tiles push away from the cursor
   const zone = $('[data-repel]');
-  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  if (zone && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
     const items = $$('.tile__in', zone), R = 140, MAX = 34;
     let px = 0, py = 0, raf = 0;
     const frame = () => {
@@ -116,12 +125,25 @@
     metas.forEach((m, i) => { m.content = lang === 'en' ? metaEn[i] : (d['meta.description'] || metaEn[i]); });
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', LOCALE[lang]);
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    try { localStorage.setItem('language', lang); } catch (_) {}
+    // Propagate the language only through internal page URLs; no browser storage.
+    document.querySelectorAll('a[href^="./"]').forEach(a => {
+      const url = new URL(a.getAttribute('href'), location.href);
+      if (url.origin !== location.origin || !url.pathname.endsWith('.html')) return;
+      url.searchParams.set('lang', lang);
+      a.href = url.href;
+    });
+    document.querySelectorAll('a[data-page-link]').forEach(a => {
+      const url = new URL(a.href); url.searchParams.set('lang', lang); a.href = url.href;
+    });
   };
 
-  let start = 'en';
-  try { start = localStorage.getItem('language') || ''; } catch (_) {}
+  document.querySelectorAll('a[href^="./"]').forEach(a => { if (new URL(a.getAttribute('href'), location.href).pathname.endsWith('.html')) a.dataset.pageLink = ''; });
+  let start = new URLSearchParams(location.search).get('lang');
   if (!LOCALE[start]) start = (navigator.language || 'en').slice(0, 2).toLowerCase();
   apply(start);
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    const lang = b.dataset.lang;
+    const url = new URL(location.href); url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url.href); apply(lang);
+  }));
 })();

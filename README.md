@@ -13,7 +13,7 @@ I'm a computer science student at RPTU Kaiserslautern-Landau, interested in AI c
 
 ## Website
 
-The site uses HTML, CSS and vanilla JavaScript, without a build step. It includes English, German and French translations, responsive navigation, light and dark themes (following the system until the visitor picks one), and a Netlify contact form. The visual identity is documented in `docs/brand-guide.md`.
+The site uses HTML, CSS and vanilla JavaScript, without a build step. It includes English, German and French translations, responsive navigation, the existing dark visual identity, and a Netlify contact form. The visual identity is documented in `docs/brand-guide.md`.
 
 `ai-robot.html` and `js/ai-robot.js` (the former 3D background) are kept in the repository but are no longer loaded by the site.
 
@@ -33,3 +33,11 @@ Run `python -m http.server 8000`, then open http://localhost:8000/. Netlify Form
 - `img/`: local assets
 
 [LinkedIn](https://www.linkedin.com/in/pascal-nague/) · [GitHub](https://github.com/MrNague)
+
+## Project gallery and privacy
+
+The homepage highlights LauternReach, the DFKI dataset library and Speech & LLM Quality Lab. `projects.html` lists all six projects with filters. The YOLO screenshot should be added as `img/projects/yolo-webcam-demo.webp`; the original SVG remains as a fallback until the file is available. The uploaded demo is a static screenshot, not a live webcam request.
+
+`privacy.html` and `impressum.html` are **drafts, not ready for publication**. Complete the provider postal address, applicable legal details, hosting and form retention, email provider, actual analytics/cookies and transfer safeguards before merging. Review Netlify's DPA and notification settings. The main pages no longer use localStorage; language is propagated via URL parameters. No optional tracking is included in the repository. No cookie banner is necessary if the deployed site actually has no nonessential browser storage; verify in DevTools.
+
+`_headers` defines Netlify security headers, with a stricter CSP for the main pages. The unused legacy AION-7 standalone demo has external dependencies and is outside that CSP; audit it separately. Test HTTPS headers, navigation in all three languages, filters, contact form submission and responsive rendering on a deploy preview before merging.
