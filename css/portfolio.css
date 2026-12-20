@@ -171,7 +171,7 @@ section{scroll-margin-top:80px}
 .feature{margin-bottom:clamp(3rem,6vw,4.5rem)}
 .feature[hidden]{display:none}
 .feature__media{margin:0}
-.feature__media img{border-radius:24px}
+.feature__media img{border-radius:12%}
 .feature__media img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:28% 70%}
 @media (min-width:768px){.feature__media img{aspect-ratio:16/8;object-position:50% 62%}}
 .feature__body{display:grid;gap:2rem;padding-top:clamp(1.5rem,3vw,2.25rem)}
@@ -190,7 +190,7 @@ section{scroll-margin-top:80px}
 @media (min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
 .proj{position:relative;display:flex;flex-direction:column}
 .proj[hidden]{display:none}
-.proj > img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;transition:transform .25s}
+.proj > img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12%;transition:transform .25s}
 .proj:hover > img,.proj:focus-within > img{transform:translateY(-4px)}
 .proj:focus-within h3 a{text-decoration:underline;text-decoration-color:var(--c)}
 .proj:hover .tags li{border-color:var(--c)}
@@ -320,7 +320,10 @@ section{scroll-margin-top:80px}
 /* Additional pages reuse the portfolio's existing design tokens and components. */
 @media (min-width:1024px){.grid--selected{grid-template-columns:repeat(2,1fr)}}
 .standalone{min-height:65vh;padding-top:clamp(7rem,12vw,10rem)}
-.proj > img.yolo-demo{object-fit:contain;background:var(--bg)}
+/* Frames match the native image ratio (within the 16:9 slot) so the rounding follows the visible image. */
+.proj > img.yolo-demo{width:75%;aspect-ratio:4/3;align-self:center}
+/* Crop from the left only, so the photo credit on the right stays whole. */
+.proj > img.immolens-shot{object-position:right center}
 .legal-copy{max-width:780px}
 .legal-copy h2{margin-top:2rem;font-size:1.35rem}
 .legal-copy p{color:var(--muted);max-width:72ch;overflow-wrap:anywhere}
@@ -329,3 +332,4 @@ section{scroll-margin-top:80px}
 
 /* Preserve the entire original presentation slides without cropping labels. */
 .proj > img.project-slide{object-fit:contain;background:var(--bg)}
+.proj > img.project-slide--wide{aspect-ratio:1887/902;margin-block:4.225%}
