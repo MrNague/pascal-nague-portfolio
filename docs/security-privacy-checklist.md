@@ -17,7 +17,7 @@ The HTTP audit checks the final HTTPS response, expected security headers and Se
 
 ## Owner actions before final legal publication
 
-- Supply a lawful public postal address and verify which provider-identification duties apply (DDG § 5 and any other applicable law). Do not publish private or third-party addresses without authorization. The current legal pages are drafts.
+- Supply a lawful public postal address and verify which provider-identification duties apply (DDG § 5 and any other applicable law). Do not publish private or third-party addresses without authorization. The address is published; the privacy notice is still a draft.
 - Verify Netlify hosting account, form detection, DPA applicable to the account, subprocessors, international transfer safeguards, technical log retention, and any enabled analytics or third-party extensions.
 - Confirm Gmail/Google handling and actual recipients of contact-form notifications, including any onward processors and applicable transfer safeguards.
 - Define and follow a retention policy for Netlify submissions and mail copies. Suggested operating policy for owner approval: review closed inquiries monthly and delete no-longer-needed records within 90 days after closure, unless legal obligations or a documented ongoing need apply. Do not state this as current practice until adopted.
