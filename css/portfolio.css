@@ -333,3 +333,24 @@ section{scroll-margin-top:80px}
 /* Preserve the entire original presentation slides without cropping labels. */
 .proj > img.project-slide{object-fit:contain;background:var(--bg)}
 .proj > img.project-slide--wide{aspect-ratio:1887/902;margin-block:4.225%}
+
+/* case study */
+.case{max-width:920px;margin-inline:auto}
+.case .h2{font-size:clamp(1.4rem,1rem + 1.8vw,2.3rem);margin-bottom:1.5rem}
+.case p,.case__body h2{max-width:68ch}
+.case__lead{font-size:clamp(1.05rem,1rem + .4vw,1.25rem)}
+.case .btns{margin-block:1.75rem 0}
+.case__body{margin-block:clamp(2.5rem,5vw,4rem)}
+.case__body h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.015em;margin:3rem 0 .75rem}
+.case__body h2:first-child{margin-top:0}
+.case figure{margin:2rem 0}
+.case figure img{width:100%;border:1px solid var(--line);border-radius:14px}
+.case figcaption{margin-top:.75rem;font-size:.93rem}
+.case table{width:100%;max-width:68ch;margin:2rem 0;border-collapse:collapse}
+.case caption{text-align:left;font-weight:700;padding-bottom:.5rem}
+.case th,.case td{padding:.75rem 0;border-top:1px solid var(--line-strong);text-align:left;font-weight:400}
+.case td{padding-left:1rem;text-align:right;font-weight:700;white-space:nowrap}
+/* German screenshots and PDFs for German, French PDF for French, otherwise English */
+html[lang="de"] .case__en,html:not([lang="de"]) .case__de,
+html:not([lang="de"]) .case__pdf-de,html:not([lang="fr"]) .case__pdf-fr,
+html[lang="de"] .case__pdf-en,html[lang="fr"] .case__pdf-en{display:none}
