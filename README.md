@@ -8,7 +8,7 @@ Personal website: https://portfolio.naguepc.de/
 
 - [Minimal Dependency Dataset Library for PyTorch](https://github.com/MrNague/minimal-dataset-pytorch): completed DFKI Bachelor Project on Parquet-backed image loading and benchmarks. A follow-up [Food-101 study](https://github.com/MrNague/food101-dataloader-benchmark) showed that PyTorch scaled better under a different workload.
 - [Speech & LLM Quality Lab](https://github.com/MrNague/speech-llm-quality-lab): ongoing ASR data validation and evaluation tooling; further features are in development.
-- [ImmoLens](https://github.com/MrNague/ImmoLens): real-estate prediction prototype using synthetic data. Predictions are not validated market valuations.
+- [ImmoLens](https://github.com/MrNague/ImmoLens): official reference price for Berlin apartments, plus a separate tree-model demo on synthetic data. Case study: `immolens.html`, with PDF versions in `pdf/`.
 - [YOLO Webcam Detection](https://github.com/MrNague/yolo-webcam-detection): webcam object detection and alert logic with YOLOv8 and OpenCV.
 
 ## Website

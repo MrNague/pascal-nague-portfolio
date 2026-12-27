@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
-PAGES = ("/", "/projects.html", "/privacy.html", "/impressum.html")
+PAGES = ("/", "/projects.html", "/immolens.html", "/privacy.html", "/impressum.html")
 HEADERS = {
     "strict-transport-security": "max-age=",
     "content-security-policy": "default-src 'self'",
