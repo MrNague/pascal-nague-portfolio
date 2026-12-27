@@ -178,6 +178,11 @@
   });
   const metas = [...document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')];
   const metaEn = metas.map(m => m.content);
+  // Links to other pages of this site. Netlify serves ./projects.html as /projects.
+  const pageLinks = [...document.querySelectorAll('a[href^="./"],a[href^="/"]')].filter(a => {
+    const url = new URL(a.href);
+    return url.origin === location.origin && /(^|\/)([^/.]*|[^/]+\.html)$/.test(url.pathname);
+  });
   const LOCALE = {en: 'en_US', de: 'de_DE', fr: 'fr_FR'};
 
   const apply = lang => {
@@ -191,18 +196,11 @@
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', LOCALE[lang]);
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     // Propagate the language only through internal page URLs; no browser storage.
-    document.querySelectorAll('a[href^="./"]').forEach(a => {
-      const url = new URL(a.getAttribute('href'), location.href);
-      if (url.origin !== location.origin || !url.pathname.endsWith('.html')) return;
-      url.searchParams.set('lang', lang);
-      a.href = url.href;
-    });
-    document.querySelectorAll('a[data-page-link]').forEach(a => {
+    pageLinks.forEach(a => {
       const url = new URL(a.href); url.searchParams.set('lang', lang); a.href = url.href;
     });
   };
 
-  document.querySelectorAll('a[href^="./"]').forEach(a => { if (new URL(a.getAttribute('href'), location.href).pathname.endsWith('.html')) a.dataset.pageLink = ''; });
   let start = new URLSearchParams(location.search).get('lang');
   if (!LOCALE[start]) start = (navigator.language || 'en').slice(0, 2).toLowerCase();
   apply(start);
