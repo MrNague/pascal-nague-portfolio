@@ -17,10 +17,10 @@ The HTTP audit checks the final HTTPS response, expected security headers and Se
 
 ## Owner actions before final legal publication
 
-- Supply a lawful public postal address and verify which provider-identification duties apply (DDG § 5 and any other applicable law). Do not publish private or third-party addresses without authorization. The address is published; the privacy notice is still a draft.
+- Supply a lawful public postal address and verify which provider-identification duties apply (DDG § 5 and any other applicable law). Do not publish private or third-party addresses without authorization. The address is published.
 - Verify Netlify hosting account, form detection, DPA applicable to the account, subprocessors, international transfer safeguards, technical log retention, and any enabled analytics or third-party extensions.
 - Confirm Gmail/Google handling and actual recipients of contact-form notifications, including any onward processors and applicable transfer safeguards.
-- Define and follow a retention policy for Netlify submissions and mail copies. Suggested operating policy for owner approval: review closed inquiries monthly and delete no-longer-needed records within 90 days after closure, unless legal obligations or a documented ongoing need apply. Do not state this as current practice until adopted.
+- Retention: the privacy notice promises to delete messages no later than 6 months after an exchange ends. Every three months, delete older ones in Netlify Forms and in the mailbox.
 - Confirm applicable supervisory authority, actual processing purposes and GDPR Art. 13 information; remove draft markers only once verified.
 - Keep optional analytics disabled. If deployment verification confirms no nonessential terminal access/storage, no consent banner is needed solely for a cookie-free design; reassess before adding tracking.
 - Verify Netlify form with one deliberately labeled test message and ensure it is received, then delete the test from Netlify Forms and the mailbox. Honeypot and HTML length limits are not guaranteed server-side anti-abuse limits; review spam dashboard.
