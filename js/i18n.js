@@ -87,7 +87,6 @@ window.I18N = {
     "Measures how well speech recognition handles French, with WER and CER metrics, checked audio data, reports and automated tests. LLM evaluation comes next.": "Misst, wie gut Spracherkennung mit Französisch umgeht, mit WER- und CER-Metriken, geprüften Audiodaten, Berichten und automatisierten Tests. Als Nächstes folgt die LLM-Evaluation.",
     "LLM evaluation": "LLM-Evaluation",
     "Computer vision": "Computer Vision",
-    "Detects people on a live webcam feed with YOLOv8 and OpenCV, then triggers alerts, saves screenshots and shows live statistics.": "Erkennt Personen in einem Live-Webcam-Bild mit YOLOv8 und OpenCV, löst Warnungen aus, speichert Screenshots und zeigt Live-Statistiken.",
     "External validation": "Externe Validierung",
     "I tested my loader again on 10k Food-101 images. Here the standard PyTorch DataLoader scaled better, a useful reminder that speed depends on the workload.": "Ich habe meinen Loader erneut mit 10.000 Food-101-Bildern getestet. Hier skalierte der Standard-DataLoader von PyTorch besser, eine nützliche Erinnerung daran, dass Geschwindigkeit von der Arbeitslast abhängt.",
     "More experiments and source code on GitHub.": "Weitere Experimente und Quellcode auf GitHub.",
@@ -239,7 +238,6 @@ window.I18N = {
     "Measures how well speech recognition handles French, with WER and CER metrics, checked audio data, reports and automated tests. LLM evaluation comes next.": "Mesure la qualité de la reconnaissance vocale en français, avec les métriques WER et CER, des données audio vérifiées, des rapports et des tests automatisés. L'évaluation de LLM vient ensuite.",
     "LLM evaluation": "Évaluation de LLM",
     "Computer vision": "Vision par ordinateur",
-    "Detects people on a live webcam feed with YOLOv8 and OpenCV, then triggers alerts, saves screenshots and shows live statistics.": "Détecte des personnes dans le flux d'une webcam avec YOLOv8 et OpenCV, puis déclenche des alertes, enregistre des captures et affiche des statistiques en direct.",
     "External validation": "Validation externe",
     "I tested my loader again on 10k Food-101 images. Here the standard PyTorch DataLoader scaled better, a useful reminder that speed depends on the workload.": "J'ai testé à nouveau mon loader sur 10 000 images de Food-101. Ici, le DataLoader standard de PyTorch a mieux tenu la charge, un bon rappel que la vitesse dépend du cas d'usage.",
     "More experiments and source code on GitHub.": "D'autres expériences et le code source sur GitHub.",
@@ -317,7 +315,6 @@ Object.assign(window.I18N.de, {
   "Legal notice": "Impressum",
   "Information about processing your message:": "Informationen zur Verarbeitung deiner Nachricht:",
   "Privacy notice": "Datenschutzerklärung",
-  "YOLOv8 webcam demonstration with detection boxes, confidence scores and a distance warning": "YOLOv8-Webcam-Demo mit Erkennungsrahmen, Konfidenzwerten und Abstandswarnung",
   "Controller": "Verantwortlicher",
   "Hosting and technical access data": "Hosting und technische Zugriffsdaten",
   "Contact form and email": "Kontaktformular und E-Mail",
@@ -341,7 +338,6 @@ Object.assign(window.I18N.fr, {
   "Legal notice": "Mentions légales",
   "Information about processing your message:": "Informations sur le traitement de votre message :",
   "Privacy notice": "Politique de confidentialité",
-  "YOLOv8 webcam demonstration with detection boxes, confidence scores and a distance warning": "Démonstration webcam YOLOv8 avec cadres de détection, scores de confiance et alerte de distance",
   "Controller": "Responsable du traitement",
   "Hosting and technical access data": "Hébergement et données techniques",
   "Contact form and email": "Formulaire de contact et e-mail",
@@ -426,7 +422,6 @@ Object.assign(window.I18N.de, {
   "Minimal Dependency Dataset Library for PyTorch": "Minimal Dependency Dataset Library for PyTorch",
   "An AI infrastructure project at DFKI: a parallel Parquet image-loading pipeline for PyTorch, reaching over 3,000 images per second with 16 workers in the original benchmark.": "Ein KI-Infrastrukturprojekt am DFKI: eine parallele Parquet-Pipeline zum Laden von Bildern für PyTorch, mit über 3.000 Bildern pro Sekunde bei 16 Workern im ursprünglichen Benchmark.",
   "A quality-engineering lab for speech and language AI. It currently evaluates French ASR using WER, CER, validated audio data, reports and automated tests. LLM evaluation is the next development focus.": "Ein Labor für Quality Engineering von Sprach-KI. Aktuell evaluiert es französische ASR mit WER, CER, validierten Audiodaten, Berichten und automatisierten Tests. Die LLM-Evaluation ist der nächste Entwicklungsschwerpunkt.",
-  "A real-time computer vision prototype that integrates YOLOv8 and OpenCV into an application with person detection, event alerts, screenshots and live statistics.": "Ein Echtzeit-Computer-Vision-Prototyp, der YOLOv8 und OpenCV mit Personenerkennung, Ereigniswarnungen, Screenshots und Live-Statistiken in eine Anwendung integriert.",
   "Independent workload validation on 10,000 Food-101 images. The standard PyTorch DataLoader scaled better here, showing why engineering decisions must be tested beyond the initial benchmark.": "Validierung unter einer anderen Last mit 10.000 Food-101-Bildern. Der Standard-PyTorch-DataLoader skalierte hier besser und zeigt, warum technische Entscheidungen über den ursprünglichen Benchmark hinaus geprüft werden müssen.",
   "Engineering, research and communication": "Engineering, Forschung und Kommunikation",
   "Research, practical projects, teaching and mentoring shape how I approach technical problems and communicate AI decisions.": "Forschung, praktische Projekte, Lehre und Mentoring prägen meinen Umgang mit technischen Problemen und die Kommunikation von KI-Entscheidungen.",
@@ -447,7 +442,7 @@ Object.assign(window.I18N.de, {
   "Open to Werkstudent roles in AI engineering, generative AI and LLM evaluation, and to technical collaborations": "Offen für Werkstudentenstellen in KI-Engineering, generativer KI und LLM-Evaluation sowie für technische Kooperationen",
   "Tell me about your AI use case, project or opportunity.": "Erzähl mir von deinem KI-Anwendungsfall, Projekt oder deiner beruflichen Möglichkeit.",
   "Pascal Nague — Applied AI Engineering. LLM evaluation, RAG and benchmarking, AI prototyping and evidence-based engineering. Open to Werkstudent roles.": "Pascal Nague — Applied AI Engineering. LLM-Evaluation, RAG und Benchmarking, KI-Prototyping und evidenzbasiertes Engineering. Offen für Werkstudentenstellen.",
-  "Pascal Nague's engineering projects: generative AI evaluation, AI infrastructure, data engineering, machine learning and computer vision.": "Engineering-Projekte von Pascal Nague: Evaluation generativer KI, KI-Infrastruktur, Data Engineering, Machine Learning und Computer Vision.",
+  "Pascal Nague's engineering projects: generative AI evaluation, AI infrastructure, data engineering and machine learning.": "Engineering-Projekte von Pascal Nague: Evaluation generativer KI, KI-Infrastruktur, Data Engineering und Machine Learning.",
   "Pascal Nague, Applied AI Engineering. I build AI systems and measure whether they work, with a focus on LLM evaluation, RAG and benchmarking.": "Pascal Nague, Applied AI Engineering. Ich baue KI-Systeme und messe, ob sie funktionieren, mit Schwerpunkt auf LLM-Evaluation, RAG und Benchmarking."
 });
 
@@ -482,7 +477,6 @@ Object.assign(window.I18N.fr, {
   "Minimal Dependency Dataset Library for PyTorch": "Minimal Dependency Dataset Library for PyTorch",
   "An AI infrastructure project at DFKI: a parallel Parquet image-loading pipeline for PyTorch, reaching over 3,000 images per second with 16 workers in the original benchmark.": "Un projet d’infrastructure IA au DFKI : un pipeline parallèle de chargement d’images Parquet pour PyTorch, atteignant plus de 3 000 images par seconde avec 16 workers lors du benchmark initial.",
   "A quality-engineering lab for speech and language AI. It currently evaluates French ASR using WER, CER, validated audio data, reports and automated tests. LLM evaluation is the next development focus.": "Un laboratoire d’ingénierie de la qualité des IA de parole et de langage. Il évalue actuellement l’ASR en français avec WER, CER, des données audio validées, des rapports et des tests automatisés. L’évaluation des LLM est le prochain axe de développement.",
-  "A real-time computer vision prototype that integrates YOLOv8 and OpenCV into an application with person detection, event alerts, screenshots and live statistics.": "Un prototype de vision par ordinateur en temps réel qui intègre YOLOv8 et OpenCV dans une application de détection de personnes, d’alertes, de captures et de statistiques en direct.",
   "Independent workload validation on 10,000 Food-101 images. The standard PyTorch DataLoader scaled better here, showing why engineering decisions must be tested beyond the initial benchmark.": "Validation sur une autre charge de travail avec 10 000 images Food-101. Le DataLoader standard de PyTorch a mieux évolué ici, montrant pourquoi les décisions techniques doivent être vérifiées au-delà du benchmark initial.",
   "Engineering, research and communication": "Ingénierie, recherche et communication",
   "Research, practical projects, teaching and mentoring shape how I approach technical problems and communicate AI decisions.": "La recherche, les projets pratiques, l’enseignement et le mentorat façonnent ma façon d’aborder les problèmes techniques et de communiquer les décisions liées à l’IA.",
@@ -503,7 +497,7 @@ Object.assign(window.I18N.fr, {
   "Open to Werkstudent roles in AI engineering, generative AI and LLM evaluation, and to technical collaborations": "Ouvert aux postes Werkstudent en ingénierie IA, IA générative et évaluation des LLM, ainsi qu’aux collaborations techniques",
   "Tell me about your AI use case, project or opportunity.": "Parlez-moi de votre cas d’usage IA, projet ou opportunité.",
   "Pascal Nague — Applied AI Engineering. LLM evaluation, RAG and benchmarking, AI prototyping and evidence-based engineering. Open to Werkstudent roles.": "Pascal Nague — Applied AI Engineering. Évaluation des LLM, RAG et benchmarking, prototypage d’IA et ingénierie fondée sur des preuves. Ouvert aux postes Werkstudent.",
-  "Pascal Nague's engineering projects: generative AI evaluation, AI infrastructure, data engineering, machine learning and computer vision.": "Projets d’ingénierie de Pascal Nague : évaluation de l’IA générative, infrastructure IA, data engineering, machine learning et vision par ordinateur.",
+  "Pascal Nague's engineering projects: generative AI evaluation, AI infrastructure, data engineering and machine learning.": "Projets d’ingénierie de Pascal Nague : évaluation de l’IA générative, infrastructure IA, data engineering et machine learning.",
   "Pascal Nague, Applied AI Engineering. I build AI systems and measure whether they work, with a focus on LLM evaluation, RAG and benchmarking.": "Pascal Nague, Applied AI Engineering. Je construis des systèmes d’IA et je mesure s’ils fonctionnent, avec un accent sur l’évaluation des LLM, le RAG et le benchmarking."
 });
 
