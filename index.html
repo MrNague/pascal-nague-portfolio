@@ -187,33 +187,39 @@
       </div>
     </div>
 
-    <article class="feature" data-cat="data" style="--c:var(--c-cyan)">
+    <article class="feature" data-cat="genai" style="--c:var(--c-coral)">
       <figure class="feature__media">
-        <picture>
-          <source type="image/webp" srcset="./img/lauternreach-talk-800.webp 800w, ./img/lauternreach-talk.webp 1400w" sizes="(min-width:1280px) 1144px, 100vw">
-          <img src="./img/lauternreach-talk-800.jpg" srcset="./img/lauternreach-talk-800.jpg 800w, ./img/lauternreach-talk.jpg 1400w" sizes="(min-width:1280px) 1144px, 100vw" width="1400" height="933" alt="Pascal presenting LauternReach maps of bus accessibility in Kaiserslautern to an audience" loading="lazy" decoding="async">
-        </picture>
+        <img class="feature__visual" src="./img/projects/quality-lab-feature.svg" width="1600" height="800" alt="Illustration: the spoken words six mois are heard as dix mois by speech recognition" loading="lazy" decoding="async">
       </figure>
       <div class="feature__body">
         <div>
-          <p class="feature__kicker">Hackathon at 42 Kaiserslautern, November 2026</p>
-          <h3>LauternReach</h3>
-          <p>A decision-support project that turns a mobility question into measurable evidence. LauternReach combines VRN timetables, 2022 census data and OpenStreetMap walking paths to evaluate hourly access to buses for each 100 m cell in Kaiserslautern.</p>
+          <p class="feature__kicker">Team project, in progress</p>
+          <h3>Speech &amp; LLM Quality Lab</h3>
+          <p>How much worse does an AI answer get when a question is spoken instead of typed? This RAG evaluation lab asks the same French question both ways, then compares the passages found and the answers given. Speech recognition metrics and keyword search already work; the full comparison is in progress.</p>
           <div class="btns">
-            <a class="btn btn--accent" href="https://lauternreach.streamlit.app" target="_blank" rel="noopener noreferrer">Try the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="btn" href="https://github.com/MrNague/lauternreach" target="_blank" rel="noopener noreferrer">Source code</a>
+            <a class="btn btn--accent" href="https://github.com/MrNague/speech-llm-quality-lab" target="_blank" rel="noopener noreferrer">Source code</a>
           </div>
         </div>
         <ul class="kpis">
-          <li style="--c:var(--c-cyan)"><b>97%</b><span>reach a bus within 25 minutes on Friday at noon</span></li>
-          <li style="--c:var(--c-coral)"><b>79%</b><span>at 11 pm, about one resident in five left out</span></li>
-          <li style="--c:var(--c-mint)"><b>99k+</b><span>residents analysed</span></li>
-          <li style="--c:var(--c-lime)"><b>9/9</b><span>unit tests and 11/11 data checks passing</span></li>
+          <li style="--c:var(--c-cyan)"><b>30</b><span>French questions with expected answers</span></li>
+          <li style="--c:var(--c-coral)"><b>813</b><span>passages from 40 public guides</span></li>
+          <li style="--c:var(--c-mint)"><b>9</b><span>questions kept aside for the final test</span></li>
+          <li style="--c:var(--c-lime)"><b>150+</b><span>automated tests passing</span></li>
         </ul>
       </div>
     </article>
 
     <div class="grid grid--selected">
+      <article class="proj" data-cat="ml" style="--c:var(--c-lime)">
+        <img class="immolens-shot" src="./img/projects/immolens.webp" width="1882" height="961" alt="ImmoLens overview: Berlin reference price per square metre, living-area calculator and price history charts" loading="lazy" decoding="async">
+        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <div class="proj__body">
+          <p class="proj__status">Case study</p>
+          <h3><a href="./immolens.html">ImmoLens</a></h3>
+          <p>Shows the official reference price for Berlin apartments, with its source and the full calculation. A separate demo shows how a tree model learns from synthetic data.</p>
+          <ul class="tags"><li>scikit-learn</li><li>FastAPI</li><li>React</li><li>TypeScript</li></ul>
+        </div>
+      </article>
       <article class="proj" data-cat="perf" style="--c:var(--c-amber)">
         <img class="project-slide project-slide--wide" src="./img/projects/minimal-dataset-architecture.webp" alt="Architecture of the parallel Parquet data loading pipeline" width="800" height="450" loading="lazy" decoding="async">
         <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -222,16 +228,6 @@
           <h3><a href="https://github.com/MrNague/minimal-dataset-pytorch" target="_blank" rel="noopener noreferrer">Minimal Dependency Dataset Library for PyTorch</a></h3>
           <p>An AI infrastructure project at DFKI: a parallel Parquet image-loading pipeline for PyTorch, reaching over 3,000 images per second with 16 workers in the original benchmark.</p>
           <ul class="tags"><li>PyTorch</li><li>Parquet</li><li>Concurrency</li><li>PyPI</li></ul>
-        </div>
-      </article>
-      <article class="proj" data-cat="genai" style="--c:var(--c-coral)">
-        <img src="./img/projects/speech-llm.svg" width="800" height="450" alt="" loading="lazy" decoding="async">
-        <span class="proj__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        <div class="proj__body">
-          <p class="proj__status">In progress</p>
-          <h3><a href="https://github.com/MrNague/speech-llm-quality-lab" target="_blank" rel="noopener noreferrer">Speech &amp; LLM Quality Lab</a></h3>
-          <p>A quality-engineering lab for speech and language AI. It currently evaluates French ASR using WER, CER, validated audio data, reports and automated tests. LLM evaluation is the next development focus.</p>
-          <ul class="tags"><li>ASR</li><li>WER/CER</li><li>LLM evaluation</li></ul>
         </div>
       </article>
     </div>
