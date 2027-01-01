@@ -35,7 +35,7 @@ Run `python -m http.server 8000`, then open http://localhost:8000/. Netlify Form
 
 ## Project gallery and privacy
 
-The homepage highlights LauternReach, the DFKI dataset library and Speech & LLM Quality Lab. `projects.html` lists all five projects with filters.
+The homepage highlights Speech & LLM Quality Lab, ImmoLens and the DFKI dataset library. `projects.html` lists all five projects with filters.
 
 `impressum.html` contains the provider details. `privacy.html` follows Netlify's data processing agreement of 4 December 2026; check it again when that agreement changes. It promises to delete messages no later than 6 months after an exchange ends, so delete old ones in Netlify Forms and Gmail. The main pages no longer use localStorage; language is propagated via URL parameters. No optional tracking is included in the repository. No cookie banner is necessary if the deployed site actually has no nonessential browser storage; verify in DevTools.
 
